@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Егор: сайты и Telegram-боты для малого бизнеса</title>
+<meta name="description" content="Делаю сайты и Telegram-ботов для малого бизнеса: заявки, запись и бронь приходят в Telegram. От 10 000 ₽, 1–3 дня, черновик до оплаты. Работы и цены.">
+<!-- Адрес сайта стоит в четырёх местах: canonical, og:url, og:image и JSON-LD ниже. Если адрес будет другой, заменить везде. -->
+<link rel="canonical" href="https://maltode.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://maltode.github.io/portfolio/">
+<meta property="og:title" content="Егор: сайты и Telegram-боты для малого бизнеса">
+<meta property="og:description" content="Заявки, запись и бронь прямо в Telegram. От 10 000 ₽, 1–3 дня, черновик до оплаты.">
+<meta property="og:image" content="https://maltode.github.io/portfolio/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1113">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/manrope-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Шрифты лежат рядом с сайтом: Manrope для текста, JetBrains Mono для мелких подписей */
+@font-face { font-family: "Manrope"; font-weight: 400; font-display: swap; src: url(fonts/manrope-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0400-04FF, U+2116, U+20BD; }
+@font-face { font-family: "Manrope"; font-weight: 400; font-display: swap; src: url(fonts/manrope-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+20BD, U+2122, U+2212; }
+@font-face { font-family: "Manrope"; font-weight: 600; font-display: swap; src: url(fonts/manrope-cyrillic-600-normal.woff2) format("woff2"); unicode-range: U+0400-04FF, U+2116, U+20BD; }
+@font-face { font-family: "Manrope"; font-weight: 600; font-display: swap; src: url(fonts/manrope-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+20BD, U+2122, U+2212; }
+@font-face { font-family: "Manrope"; font-weight: 800; font-display: swap; src: url(fonts/manrope-cyrillic-800-normal.woff2) format("woff2"); unicode-range: U+0400-04FF, U+2116, U+20BD; }
+@font-face { font-family: "Manrope"; font-weight: 800; font-display: swap; src: url(fonts/manrope-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+20BD, U+2122, U+2212; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap; src: url(fonts/jetbrains-mono-cyrillic-500-normal.woff2) format("woff2"); unicode-range: U+0400-04FF, U+2116; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap; src: url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+
+/* Все цвета, отступы и размеры собраны здесь */
+:root {
+  --bg: #0f1113;
+  --surface: #16181c;
+  --surface-2: #1e2126;
+  --line: #2a2e34;
+  --line-2: #474d55;
+  --text: #f2f4ee;
+  --muted: #a9b0b8;
+  --accent: #d7f25a;
+  --on-accent: #12150a;
+  --glow: rgba(215, 242, 90, .13);
+  --shadow: rgba(0, 0, 0, .55);
+  --scrim: rgba(15, 17, 19, .78);
+  --black: #000;
+  --s05: 4px; --s1: 8px; --s15: 12px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px; --s8: 64px; --s12: 96px;
+  --r: 16px;
+  --r-s: 8px;
+  --pill: 999px;
+  --fs-xl: clamp(28px, 8.4vw, 68px);
+  --fs-l: clamp(26px, 3.8vw, 40px);
+  --fs-h: 20px;
+  --fs-m: 17px;
+  --fs-s: 14px;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+body {
+  background: radial-gradient(880px 560px at 88% -120px, var(--glow), transparent 70%) no-repeat, var(--bg);
+  color: var(--text);
+  font: 400 var(--fs-m)/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+ul, ol { list-style: none; padding: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--s05); }
+.wrap { width: min(1200px, 100% - 2 * var(--s2)); margin-inline: auto; }
+.nb { white-space: nowrap; }
+.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Верх: фото, имя и ссылки на разделы */
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) 0; }
+.me { display: flex; align-items: center; gap: var(--s15); text-decoration: none; }
+.me img { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--line-2); }
+.me b { display: block; font-weight: 800; line-height: 1.2; }
+.me span { display: block; font-size: var(--fs-s); color: var(--muted); line-height: 1.35; }
+.nav { display: none; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s15); font-size: var(--fs-s); font-weight: 600; color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--text); }
+
+/* Первый экран */
+.hero { padding: var(--s3) 0 var(--s8); }
+h1 { font-weight: 800; font-size: var(--fs-xl); line-height: 1.04; letter-spacing: -.02em; max-width: 13.6em; }
+.hero-row { display: grid; gap: var(--s6); margin-top: var(--s3); }
+.sub { color: var(--muted); max-width: 34em; }
+.facts { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s3); }
+.facts li { font-weight: 600; padding: var(--s1) var(--s2); border-radius: var(--pill); border: 1px solid var(--line-2); white-space: nowrap; line-height: 1.4; }
+.facts li.g { border-color: var(--accent); color: var(--accent); }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin-top: var(--s4); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s1); min-height: 56px; padding: 0 var(--s4); border-radius: var(--pill); background: var(--accent); color: var(--on-accent); font-weight: 800; text-decoration: none; transition: transform .3s ease-out; }
+.btn:hover { transform: translateY(-2px); }
+.btn.line { background: transparent; color: var(--text); border: 1px solid var(--line-2); font-weight: 600; }
+.btn.line:hover { border-color: var(--text); }
+.go { display: inline-flex; align-items: center; gap: var(--s1); min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--line-2); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.go:hover { text-decoration-color: var(--accent); }
+.go.quiet { color: var(--muted); font-weight: 400; }
+.go.quiet:hover { color: var(--text); }
+
+/* Три снимка сайтов веером */
+.fan { position: relative; aspect-ratio: 10 / 7.6; max-width: 600px; }
+.fan div { position: absolute; width: 72%; border-radius: var(--s15); overflow: hidden; background: var(--surface-2); box-shadow: 0 24px 56px var(--shadow), 0 0 0 1px var(--line-2); }
+.fan img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.fan .k1 { left: 0; top: 20%; transform: rotate(-5deg); }
+.fan .k2 { left: 14%; top: 2%; transform: rotate(2deg); }
+.fan .k3 { left: 27%; top: 30%; transform: rotate(5deg); }
+
+/* Разделы */
+.sec { padding: var(--s8) 0; border-top: 1px solid var(--line); }
+.eyebrow { font: 500 var(--fs-s)/1.4 var(--mono); letter-spacing: .08em; word-spacing: -.2em; text-transform: uppercase; color: var(--accent); }
+h2 { font-weight: 800; font-size: var(--fs-l); line-height: 1.1; letter-spacing: -.015em; margin-top: var(--s1); text-wrap: balance; }
+h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
+.lead { color: var(--muted); max-width: 40em; margin-top: var(--s2); }
+
+/* Снимки работы: переключатель экранов без скриптов (радиокнопки) */
+.shots { position: relative; min-width: 0; }
+.shots input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.frame { border-radius: var(--r); overflow: hidden; background: var(--bg); border: 1px solid var(--line); }
+.frame img { display: none; width: 100%; }
+.frame img.tel { width: min(100%, 520px); margin-inline: auto; }
+.frame img.app { width: min(100% - 2 * var(--s3), 344px); margin: var(--s3) auto; border-radius: var(--s3); }
+.shots input:nth-of-type(1):checked ~ .frame img:nth-of-type(1),
+.shots input:nth-of-type(2):checked ~ .frame img:nth-of-type(2),
+.shots input:nth-of-type(3):checked ~ .frame img:nth-of-type(3) { display: block; }
+.tabs { display: flex; gap: var(--s1); margin-top: var(--s15); }
+.tabs label { flex: 1 1 0; min-width: 0; min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 var(--s1); border-radius: var(--pill); border: 1px solid var(--line); font-size: var(--fs-s); font-weight: 600; line-height: 1.2; color: var(--muted); cursor: pointer; }
+.tabs label:hover { color: var(--text); }
+.shots input:nth-of-type(1):checked ~ .tabs label:nth-of-type(1),
+.shots input:nth-of-type(2):checked ~ .tabs label:nth-of-type(2),
+.shots input:nth-of-type(3):checked ~ .tabs label:nth-of-type(3) { background: var(--surface-2); border-color: var(--line-2); color: var(--text); }
+.shots input:nth-of-type(1):focus-visible ~ .tabs label:nth-of-type(1),
+.shots input:nth-of-type(2):focus-visible ~ .tabs label:nth-of-type(2),
+.shots input:nth-of-type(3):focus-visible ~ .tabs label:nth-of-type(3) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Метки и текст работы */
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s15); }
+.tag { font: 500 var(--fs-s)/1.4 var(--mono); word-spacing: -.2em; padding: var(--s05) var(--s15); border-radius: var(--pill); border: 1px solid var(--line-2); color: var(--text); white-space: nowrap; }
+.tag.g { border-color: var(--accent); color: var(--accent); }
+.kind { font: 500 var(--fs-s)/1.4 var(--mono); word-spacing: -.2em; color: var(--muted); }
+.where { color: var(--muted); font-size: var(--fs-s); margin-top: var(--s05); }
+.info h3, .work h3 { margin-top: var(--s2); }
+.info p.txt, .work p.txt { margin-top: var(--s15); max-width: 36em; }
+.ticks { margin-top: var(--s2); display: grid; gap: var(--s1); }
+.ticks li { display: flex; gap: var(--s15); align-items: flex-start; }
+.ticks .i { color: var(--accent); margin-top: 3px; }
+.note { color: var(--muted); font-size: var(--fs-s); margin-top: var(--s2); max-width: 44em; }
+.info .go, .work .go { margin-top: var(--s2); }
+.info .btn { margin-top: var(--s3); }
+
+/* Сайты клиентов: крупно, картинка и текст рядом */
+.case { display: grid; gap: var(--s3); margin-top: var(--s6); }
+.case + .case { margin-top: var(--s8); }
+
+/* Концепты: сетка в две колонки, на телефоне в одну */
+.grid2 { display: grid; gap: var(--s6) var(--s4); margin-top: var(--s6); }
+.work { min-width: 0; }
+.work .tags { margin-top: var(--s3); }
+
+/* Приглашение написать после работ */
+.ask { display: grid; gap: var(--s3); align-items: center; margin-top: var(--s8); padding: var(--s3); border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
+.ask p { max-width: 36em; }
+.ask b { display: block; font-size: var(--fs-h); font-weight: 800; line-height: 1.25; margin-bottom: var(--s1); }
+
+/* Ролики */
+.reels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s2); margin-top: var(--s6); }
+.vframe { position: relative; aspect-ratio: 9 / 16; border-radius: var(--r); overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+.vframe a { display: block; height: 100%; }
+.vframe img, .vframe video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vframe video { background: var(--black); object-fit: contain; }
+.play { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: var(--scrim); display: grid; place-items: center; transition: transform .3s ease-out; }
+.play svg { width: 20px; height: 20px; fill: var(--text); margin-left: 3px; }
+.vframe a:hover .play { transform: scale(1.1); }
+.dur { position: absolute; right: var(--s1); bottom: var(--s1); font: 500 var(--fs-s)/1.4 var(--mono); background: var(--scrim); border-radius: var(--r-s); padding: var(--s05) var(--s1); }
+.reel .kind { display: block; margin-top: var(--s15); }
+.reel h3 { font-size: var(--fs-m); margin-top: var(--s05); }
+.reel p { font-size: var(--fs-s); color: var(--muted); margin-top: var(--s05); }
+.reel p a:hover { color: var(--text); }
+.after { margin-top: var(--s4); }
+
+/* Цены */
+.pgrid { display: grid; gap: var(--s6); margin-top: var(--s6); }
+.pgroup + .pgroup { margin-top: var(--s6); }
+.prices { margin-top: var(--s2); border-bottom: 1px solid var(--line); }
+.prices li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s05) var(--s2); align-items: baseline; padding: var(--s2) 0; border-top: 1px solid var(--line); }
+.prices b { font-weight: 600; }
+.prices span { grid-column: 1; font-size: var(--fs-s); color: var(--muted); }
+.prices strong { grid-column: 2; grid-row: 1; font-weight: 800; white-space: nowrap; }
+.prices strong i { font-style: normal; font-weight: 400; color: var(--muted); }
+
+/* Как работаю */
+.how { display: grid; gap: var(--s6); margin-top: var(--s6); }
+.steps { display: grid; gap: var(--s3); }
+.steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s2); align-items: start; padding-top: var(--s3); border-top: 1px solid var(--line); }
+.steps .n { font: 500 var(--fs-h)/1.25 var(--mono); color: var(--accent); }
+.steps p { color: var(--muted); margin-top: var(--s05); }
+.plus { padding: var(--s3); border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); align-self: start; }
+.plus .ticks { gap: var(--s2); }
+
+/* Контакты и подвал */
+.end { padding-bottom: var(--s8); }
+.end .acts { margin-top: var(--s4); }
+.foot { border-top: 1px solid var(--line); padding: var(--s4) 0 calc(var(--s6) + env(safe-area-inset-bottom)); color: var(--muted); font-size: var(--fs-s); }
+
+/* Телефон: главная кнопка во всю ширину */
+@media (max-width: 639px) {
+  .acts .btn, .ask .btn, .info .btn { width: 100%; }
+}
+
+/* Планшет и шире */
+@media (min-width: 760px) {
+  .nav { display: flex; }
+  .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reels { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
+  .ask { grid-template-columns: minmax(0, 1fr) auto; padding: var(--s4); }
+  .sec { padding: var(--s12) 0; }
+  .sub { font-size: var(--fs-h); }
+}
+
+/* Компьютер */
+@media (min-width: 960px) {
+  .hero { padding: var(--s4) 0 var(--s8); }
+  .hero-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s8); margin-top: var(--s4); align-items: start; }
+  .case { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s8); align-items: center; }
+  .case.rev .shots { order: 2; }
+  .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s8); }
+  .how { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s8); }
+}
+
+/* Широкий экран: веер снимков поднимается к заголовку, рядом со второй строкой есть место */
+@media (min-width: 1280px) {
+  .fan { margin-top: calc(-1 * var(--s8)); }
+}
+
+/* Появление при прокрутке: без скриптов всё видно сразу, класс js ставит скрипт внизу страницы */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .js .rv { opacity: 0; transform: translateY(16px); transition: opacity .45s ease-out, transform .45s ease-out; }
+  .js .rv.in { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+
+<!-- Разметка для поиска и нейросетей: только то, что написано на странице -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Егор",
+  "description": "Делаю сайты и Telegram-ботов для малого бизнеса, монтирую короткие ролики.",
+  "url": "https://maltode.github.io/portfolio/",
+  "image": "https://maltode.github.io/portfolio/img/egor.jpg",
+  "sameAs": [
+    "https://t.me/axtoya",
+    "https://www.fl.ru/users/egorlopatnuk200/"
+  ],
+  "knowsAbout": [
+    "Сайты для малого бизнеса",
+    "Лендинги",
+    "Сайты с онлайн-записью и бронью",
+    "Telegram-боты",
+    "Мини-приложения Telegram",
+    "Монтаж Reels и Shorts"
+  ],
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Лендинг для малого бизнеса" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 10000, "priceCurrency": "RUB" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Сайт с онлайн-записью или бронью" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 15000, "priceCurrency": "RUB" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Сайт-меню с корзиной" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 15000, "priceCurrency": "RUB" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Вёрстка по макету Figma" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 6000, "priceCurrency": "RUB" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Правки и доработка сайта" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 2500, "priceCurrency": "RUB" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Аудит сайта" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 3000, "priceCurrency": "RUB" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Telegram-бот записи" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 5000, "priceCurrency": "RUB" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Telegram-бот с мини-приложением" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 12000, "priceCurrency": "RUB" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ИИ-ассистент в Telegram" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 9000, "priceCurrency": "RUB" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Заявки с сайта в Telegram и таблицу" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 3000, "priceCurrency": "RUB" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Монтаж Reels и Shorts" }, "priceSpecification": { "@type": "UnitPriceSpecification", "price": 1200, "priceCurrency": "RUB", "unitText": "ролик" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Монтаж видео для YouTube" }, "priceSpecification": { "@type": "UnitPriceSpecification", "price": 800, "priceCurrency": "RUB", "unitText": "минута готового ролика" } }
+  ]
+}
+</script>
+</head>
+<body id="top">
+
+<!-- Значки: один набор, одна толщина линии -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+</svg>
+
+<header class="wrap top">
+  <a class="me" href="#top">
+    <img src="img/egor-192.webp" width="192" height="192" alt="Егор, фото">
+    <div><b>Егор</b><span>сайты, Telegram-боты, монтаж</span></div>
+  </a>
+  <nav class="nav" aria-label="Разделы страницы">
+    <a href="#sajty">Сайты</a>
+    <a href="#boty">Боты</a>
+    <a href="#montazh">Монтаж</a>
+    <a href="#ceny">Цены</a>
+    <a href="#kontakty">Контакты</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- 1. Первый экран -->
+<section class="wrap hero">
+  <h1><span class="nb">Сайты и</span> <span class="nb">Telegram-боты</span> <span class="nb">для малого бизнеса</span></h1>
+  <div class="hero-row">
+    <div>
+      <p class="sub">Заявки, запись и бронь приходят вам прямо в Telegram. Сначала собираю черновик на ваших фото и ценах. Вы смотрите его с телефона и только потом решаете.</p>
+      <ul class="facts" aria-label="Коротко об условиях">
+        <li class="g">от 10 000 ₽</li>
+        <li>1–3 дня</li>
+        <li>черновик до оплаты</li>
+      </ul>
+      <div class="acts">
+        <a class="btn" href="https://t.me/axtoya"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
+        <a class="go quiet" href="#sajty"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Смотреть работы</a>
+      </div>
+    </div>
+    <div class="fan">
+      <div class="k1"><img src="img/olymp-pole-1-800.webp" width="800" height="500" alt="Главный экран сайта студии пилона Olymp Pole"></div>
+      <div class="k2"><img src="img/dorama-1-800.webp" width="800" height="500" alt="Главный экран сайта-меню «Дорама»"></div>
+      <div class="k3"><img src="img/nevskaya-1-800.webp" width="800" height="500" alt="Главный экран сайта кондитерской Nevskaya"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Работы: сайты клиентов -->
+<section class="sec" id="sajty">
+  <div class="wrap">
+    <p class="eyebrow">Работы · сайты</p>
+    <h2>Сайты для клиентов</h2>
+    <p class="lead">Под каждой картинкой три экрана: главная, раздел с записью и вид на телефоне. Сам сайт открывается по ссылке, посмотрите его со своего телефона.</p>
+
+    <article class="case rv">
+      <div class="shots">
+        <input type="radio" name="s-ravnovesie" id="s-ravnovesie-1" checked>
+        <input type="radio" name="s-ravnovesie" id="s-ravnovesie-2">
+        <input type="radio" name="s-ravnovesie" id="s-ravnovesie-3">
+        <div class="frame">
+          <img src="img/ravnovesie-1-800.webp" srcset="img/ravnovesie-1-800.webp 800w, img/ravnovesie-1-1400.webp 1400w" sizes="(min-width: 960px) 620px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Главный экран сайта центра «Равновесие»: кнопка записи на консультацию, часы работы и адрес">
+          <img src="img/ravnovesie-2-800.webp" srcset="img/ravnovesie-2-800.webp 800w, img/ravnovesie-2-1400.webp 1400w" sizes="(min-width: 960px) 620px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Раздел записи на сайте центра «Равновесие»: выбор услуги и времени">
+          <img class="tel" src="img/ravnovesie-tel-640.webp" srcset="img/ravnovesie-tel-640.webp 640w, img/ravnovesie-tel-1000.webp 980w" sizes="(min-width: 600px) 520px, calc(100vw - 32px)" width="980" height="946" loading="lazy" decoding="async" alt="Сайт центра «Равновесие» на телефоне: главный экран и запись с ценами услуг">
+        </div>
+        <div class="tabs">
+          <label for="s-ravnovesie-1">Главная</label>
+          <label for="s-ravnovesie-2">Запись</label>
+          <label for="s-ravnovesie-3">Телефон</label>
+        </div>
+      </div>
+      <div class="info">
+        <div class="tags"><span class="tag g">Сайт клиента</span><span class="kind">сайт психолога с записью</span></div>
+        <h3>Центр «Равновесие»</h3>
+        <p class="where">Психолог и логопед, Московская область</p>
+        <p class="txt">Сайт психологического центра с записью на приём. Человек выбирает услугу и удобное время, а заявка сразу приходит владельцу в Telegram.</p>
+        <ul class="ticks">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Запись на приём по шагам</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Заявки приходят в Telegram</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Работает на своём домене</li>
+        </ul>
+        <a class="go" href="https://ravnovesie-center.ru/" target="_blank" rel="noopener">Открыть ravnovesie-center.ru<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+    </article>
+
+    <article class="case rev rv">
+      <div class="shots">
+        <input type="radio" name="s-olymp" id="s-olymp-1" checked>
+        <input type="radio" name="s-olymp" id="s-olymp-2">
+        <input type="radio" name="s-olymp" id="s-olymp-3">
+        <div class="frame">
+          <img src="img/olymp-pole-1-800.webp" srcset="img/olymp-pole-1-800.webp 800w, img/olymp-pole-1-1400.webp 1400w" sizes="(min-width: 960px) 620px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Главный экран сайта студии пилона Olymp Pole: зал студии и кнопка записи на пробное занятие">
+          <img src="img/olymp-pole-2-800.webp" srcset="img/olymp-pole-2-800.webp 800w, img/olymp-pole-2-1400.webp 1400w" sizes="(min-width: 960px) 620px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Расписание групп на неделю на сайте Olymp Pole: дни, время и сколько мест осталось">
+          <img class="tel" src="img/olymp-pole-tel-640.webp" srcset="img/olymp-pole-tel-640.webp 640w, img/olymp-pole-tel-1000.webp 980w" sizes="(min-width: 600px) 520px, calc(100vw - 32px)" width="980" height="946" loading="lazy" decoding="async" alt="Сайт Olymp Pole на телефоне: главный экран и расписание групп">
+        </div>
+        <div class="tabs">
+          <label for="s-olymp-1">Главная</label>
+          <label for="s-olymp-2">Расписание</label>
+          <label for="s-olymp-3">Телефон</label>
+        </div>
+      </div>
+      <div class="info">
+        <div class="tags"><span class="tag g">Оплаченный заказ</span><span class="kind">сайт студии с расписанием</span></div>
+        <h3>Olymp Pole</h3>
+        <p class="where">Студия пилона, Санкт-Петербург</p>
+        <p class="txt">Сайт студии с расписанием на неделю. Гость выбирает свой уровень, видит подходящие группы и сколько мест осталось, а на пробное занятие записывается без звонка.</p>
+        <ul class="ticks">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Группы по уровням</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Расписание со свободными местами</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Запись на пробное без звонка</li>
+        </ul>
+        <p class="note">По ссылке и на снимках версия-черновик: расписание и цены в ней примерные.</p>
+        <a class="go" href="https://maltode.github.io/chernovik/olymp-pole/" target="_blank" rel="noopener">Открыть сайт Olymp Pole<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 2. Работы: концепты -->
+<section class="sec" id="koncepty">
+  <div class="wrap">
+    <p class="eyebrow">Работы · концепты</p>
+    <h2>Концепты сайтов</h2>
+    <p class="lead">Эти бизнесы сайт не заказывали. Я собрал страницы по открытым данным из карт и соцсетей, чтобы показать, как сайт может работать в разных нишах. Запись и заказ в них работают как демонстрация, часть цен примерная.</p>
+
+    <div class="grid2">
+      <article class="work rv">
+        <div class="shots">
+          <input type="radio" name="s-dorama" id="s-dorama-1" checked>
+          <input type="radio" name="s-dorama" id="s-dorama-2">
+          <input type="radio" name="s-dorama" id="s-dorama-3">
+          <div class="frame">
+            <img src="img/dorama-1-800.webp" srcset="img/dorama-1-800.webp 800w, img/dorama-1-1400.webp 1400w" sizes="(min-width: 760px) 564px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта «Дорама»: главный экран с кнопкой «Собрать заказ» и фото блюд">
+            <img src="img/dorama-2-800.webp" srcset="img/dorama-2-800.webp 800w, img/dorama-2-1400.webp 1400w" sizes="(min-width: 760px) 564px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта «Дорама»: меню с ценами и кнопками «В корзину»">
+            <img class="tel" src="img/dorama-tel-640.webp" srcset="img/dorama-tel-640.webp 640w, img/dorama-tel-1000.webp 980w" sizes="(min-width: 600px) 520px, calc(100vw - 32px)" width="980" height="946" loading="lazy" decoding="async" alt="Концепт сайта «Дорама» на телефоне: главный экран и меню">
+          </div>
+          <div class="tabs">
+            <label for="s-dorama-1">Главная</label>
+            <label for="s-dorama-2">Меню</label>
+            <label for="s-dorama-3">Телефон</label>
+          </div>
+        </div>
+        <div class="tags"><span class="tag">Концепт</span><span class="kind">сайт-меню с корзиной</span></div>
+        <h3>Дорама</h3>
+        <p class="where">Паназиатская кухня, Ижевск</p>
+        <p class="txt">Меню с ценами и корзина. Гость собирает заказ на доставку или самовывоз, а сайт показывает, каким заказ придёт владельцу в Telegram.</p>
+        <a class="go" href="https://maltode.github.io/chernovik/dorama/" target="_blank" rel="noopener">Открыть концепт «Дорама»<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </article>
+
+      <article class="work rv">
+        <div class="shots">
+          <input type="radio" name="s-nevskaya" id="s-nevskaya-1" checked>
+          <input type="radio" name="s-nevskaya" id="s-nevskaya-2">
+          <input type="radio" name="s-nevskaya" id="s-nevskaya-3">
+          <div class="frame">
+            <img src="img/nevskaya-1-800.webp" srcset="img/nevskaya-1-800.webp 800w, img/nevskaya-1-1400.webp 1400w" sizes="(min-width: 760px) 564px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта Nevskaya: главный экран с фото торта и кнопкой «Рассчитать торт»">
+            <img src="img/nevskaya-2-800.webp" srcset="img/nevskaya-2-800.webp 800w, img/nevskaya-2-1400.webp 1400w" sizes="(min-width: 760px) 564px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта Nevskaya: расчёт торта, выбор начинки и веса, торт в разрезе и цена">
+            <img class="tel" src="img/nevskaya-tel-640.webp" srcset="img/nevskaya-tel-640.webp 640w, img/nevskaya-tel-1000.webp 980w" sizes="(min-width: 600px) 520px, calc(100vw - 32px)" width="980" height="946" loading="lazy" decoding="async" alt="Концепт сайта Nevskaya на телефоне: главный экран и расчёт торта">
+          </div>
+          <div class="tabs">
+            <label for="s-nevskaya-1">Главная</label>
+            <label for="s-nevskaya-2">Расчёт</label>
+            <label for="s-nevskaya-3">Телефон</label>
+          </div>
+        </div>
+        <div class="tags"><span class="tag">Концепт</span><span class="kind">сайт с расчётом заказа</span></div>
+        <h3>Nevskaya</h3>
+        <p class="where">Торты на заказ, Санкт-Петербург</p>
+        <p class="txt">Покупатель выбирает начинку, вес и оформление. Сайт показывает торт в разрезе и сразу считает цену, а в заявке есть дата, к которой нужен торт. Цены в расчёте условные.</p>
+        <a class="go" href="https://maltode.github.io/chernovik/nevskaya/" target="_blank" rel="noopener">Открыть концепт Nevskaya<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </article>
+
+      <article class="work rv">
+        <div class="shots">
+          <input type="radio" name="s-flash" id="s-flash-1" checked>
+          <input type="radio" name="s-flash" id="s-flash-2">
+          <input type="radio" name="s-flash" id="s-flash-3">
+          <div class="frame">
+            <img src="img/flash-1-800.webp" srcset="img/flash-1-800.webp 800w, img/flash-1-1400.webp 1400w" sizes="(min-width: 760px) 564px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта фотостудии FLASH: крупное название и фото двух залов">
+            <img src="img/flash-2-800.webp" srcset="img/flash-2-800.webp 800w, img/flash-2-1400.webp 1400w" sizes="(min-width: 760px) 564px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта FLASH: расчёт съёмки по студии, часам и фотографу">
+            <img class="tel" src="img/flash-tel-640.webp" srcset="img/flash-tel-640.webp 640w, img/flash-tel-1000.webp 980w" sizes="(min-width: 600px) 520px, calc(100vw - 32px)" width="980" height="946" loading="lazy" decoding="async" alt="Концепт сайта FLASH на телефоне: главный экран и расчёт съёмки">
+          </div>
+          <div class="tabs">
+            <label for="s-flash-1">Главная</label>
+            <label for="s-flash-2">Расчёт</label>
+            <label for="s-flash-3">Телефон</label>
+          </div>
+        </div>
+        <div class="tags"><span class="tag">Концепт</span><span class="kind">сайт фотостудии</span></div>
+        <h3>FLASH</h3>
+        <p class="where">Фотостудия, станица Динская</p>
+        <p class="txt">Две студии с почасовой арендой. Гость выбирает зал, часы и фотографа и сразу видит сумму, без переписки. Дальше выбирает свободное время.</p>
+        <a class="go" href="https://maltode.github.io/chernovik/flash/" target="_blank" rel="noopener">Открыть концепт FLASH<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </article>
+
+      <article class="work rv">
+        <div class="shots">
+          <input type="radio" name="s-kalashnikov" id="s-kalashnikov-1" checked>
+          <input type="radio" name="s-kalashnikov" id="s-kalashnikov-2">
+          <input type="radio" name="s-kalashnikov" id="s-kalashnikov-3">
+          <div class="frame">
+            <img src="img/kalashnikov-tattoo-1-800.webp" srcset="img/kalashnikov-tattoo-1-800.webp 800w, img/kalashnikov-tattoo-1-1400.webp 1400w" sizes="(min-width: 760px) 564px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта Kalashnikov Tattoo: крупное название и кнопка «Забронировать сеанс»">
+            <img src="img/kalashnikov-tattoo-2-800.webp" srcset="img/kalashnikov-tattoo-2-800.webp 800w, img/kalashnikov-tattoo-2-1400.webp 1400w" sizes="(min-width: 760px) 564px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта Kalashnikov Tattoo: запись в виде билета на сеанс с услугой, днём и временем">
+            <img class="tel" src="img/kalashnikov-tattoo-tel-640.webp" srcset="img/kalashnikov-tattoo-tel-640.webp 640w, img/kalashnikov-tattoo-tel-1000.webp 980w" sizes="(min-width: 600px) 520px, calc(100vw - 32px)" width="980" height="946" loading="lazy" decoding="async" alt="Концепт сайта Kalashnikov Tattoo на телефоне: главный экран и билет на сеанс">
+          </div>
+          <div class="tabs">
+            <label for="s-kalashnikov-1">Главная</label>
+            <label for="s-kalashnikov-2">Билет</label>
+            <label for="s-kalashnikov-3">Телефон</label>
+          </div>
+        </div>
+        <div class="tags"><span class="tag">Концепт</span><span class="kind">сайт тату-студии</span></div>
+        <h3>Kalashnikov Tattoo</h3>
+        <p class="where">Татуировка и пирсинг, Казань</p>
+        <p class="txt">Запись оформлена как билет на сеанс. Гость выбирает услугу на листе эскизов, и она сразу попадает в билет вместе с днём и временем.</p>
+        <a class="go" href="https://maltode.github.io/chernovik/kalashnikov-tattoo/" target="_blank" rel="noopener">Открыть концепт Kalashnikov Tattoo<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </article>
+
+      <article class="work rv">
+        <div class="shots">
+          <input type="radio" name="s-triada" id="s-triada-1" checked>
+          <input type="radio" name="s-triada" id="s-triada-2">
+          <input type="radio" name="s-triada" id="s-triada-3">
+          <div class="frame">
+            <img src="img/triada-detailing-1-800.webp" srcset="img/triada-detailing-1-800.webp 800w, img/triada-detailing-1-1400.webp 1400w" sizes="(min-width: 760px) 564px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта TRIADA DETAILING: главный экран с объёмным названием и кнопкой записи">
+            <img src="img/triada-detailing-2-800.webp" srcset="img/triada-detailing-2-800.webp 800w, img/triada-detailing-2-1400.webp 1400w" sizes="(min-width: 760px) 564px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта TRIADA DETAILING: ползунок «до и после» на фото полировки кузова">
+            <img class="tel" src="img/triada-detailing-tel-640.webp" srcset="img/triada-detailing-tel-640.webp 640w, img/triada-detailing-tel-1000.webp 980w" sizes="(min-width: 600px) 520px, calc(100vw - 32px)" width="980" height="946" loading="lazy" decoding="async" alt="Концепт сайта TRIADA DETAILING на телефоне: главный экран и ползунок «до и после»">
+          </div>
+          <div class="tabs">
+            <label for="s-triada-1">Главная</label>
+            <label for="s-triada-2">До и после</label>
+            <label for="s-triada-3">Телефон</label>
+          </div>
+        </div>
+        <div class="tags"><span class="tag">Концепт</span><span class="kind">сайт детейлинг-центра</span></div>
+        <h3>TRIADA DETAILING</h3>
+        <p class="where">Детейлинг, Казань</p>
+        <p class="txt">Ползунок «до и после» для полировки кузова, в концепте он на иллюстрации. Ниже три уровня ухода на выбор и запись машины.</p>
+        <a class="go" href="https://maltode.github.io/chernovik/triada-detailing/" target="_blank" rel="noopener">Открыть концепт TRIADA DETAILING<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </article>
+
+      <article class="work rv">
+        <div class="shots">
+          <input type="radio" name="s-rafi" id="s-rafi-1" checked>
+          <input type="radio" name="s-rafi" id="s-rafi-2">
+          <input type="radio" name="s-rafi" id="s-rafi-3">
+          <div class="frame">
+            <img src="img/rafi-1-800.webp" srcset="img/rafi-1-800.webp 800w, img/rafi-1-1400.webp 1400w" sizes="(min-width: 760px) 564px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта барбершопа Rafi: золотое название и кнопки «Записаться» и «Позвонить»">
+            <img src="img/rafi-2-800.webp" srcset="img/rafi-2-800.webp 800w, img/rafi-2-1400.webp 1400w" sizes="(min-width: 760px) 564px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта Rafi: карта гостя с отметками визитов">
+            <img class="tel" src="img/rafi-tel-640.webp" srcset="img/rafi-tel-640.webp 640w, img/rafi-tel-1000.webp 980w" sizes="(min-width: 600px) 520px, calc(100vw - 32px)" width="980" height="946" loading="lazy" decoding="async" alt="Концепт сайта Rafi на телефоне: главный экран и карта гостя">
+          </div>
+          <div class="tabs">
+            <label for="s-rafi-1">Главная</label>
+            <label for="s-rafi-2">Карта клуба</label>
+            <label for="s-rafi-3">Телефон</label>
+          </div>
+        </div>
+        <div class="tags"><span class="tag">Концепт</span><span class="kind">сайт барбершопа</span></div>
+        <h3>Rafi</h3>
+        <p class="where">Барбершоп, Казань</p>
+        <p class="txt">Услуги и цены, запись и карта гостя, на которой копятся визиты. Карта показана как идея для акции.</p>
+        <a class="go" href="https://maltode.github.io/chernovik/rafi/" target="_blank" rel="noopener">Открыть концепт Rafi<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </article>
+    </div>
+
+    <div class="ask rv">
+      <p><b>Хотите увидеть такой сайт для своего дела?</b>Пришлите ссылку на соцсети или карточку в картах. Соберу черновик на ваших фото и ценах, а вы решите, нужен ли он вам.</p>
+      <a class="btn" href="https://t.me/axtoya"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Telegram-боты -->
+<section class="sec" id="boty">
+  <div class="wrap">
+    <p class="eyebrow">Telegram-боты</p>
+    <h2>Бот, который сам записывает клиентов</h2>
+
+    <article class="case rv">
+      <div class="shots">
+        <input type="radio" name="s-bot" id="s-bot-1" checked>
+        <input type="radio" name="s-bot" id="s-bot-2">
+        <div class="frame">
+          <img class="tel" src="img/bot-chat-640.webp" srcset="img/bot-chat-640.webp 640w, img/bot-chat-1000.webp 1000w" sizes="(min-width: 600px) 520px, calc(100vw - 32px)" width="1000" height="904" loading="lazy" decoding="async" alt="Демо-бот записи в Telegram: выбор услуги в чате, подтверждение записи, заявка владельцу и напоминание клиенту">
+          <img class="app" src="img/bot-app-480.webp" srcset="img/bot-app-480.webp 480w, img/bot-app-780.webp 780w" sizes="344px" width="780" height="1080" loading="lazy" decoding="async" alt="Мини-приложение демо-бота: шаги «Услуга», «Время», «Контакты» и список услуг с ценами">
+        </div>
+        <div class="tabs">
+          <label for="s-bot-1">Запись в чате</label>
+          <label for="s-bot-2">Мини-приложение</label>
+        </div>
+      </div>
+      <div class="info">
+        <div class="tags"><span class="tag">Демо</span><span class="kind">бот записи @tbotfbot</span></div>
+        <p class="txt">Клиент выбирает услугу и время прямо в чате или в мини-приложении. Бот напоминает о встрече и отвечает на частые вопросы, а вам присылает заявку.</p>
+        <ul class="ticks">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Запись в чате, без переписки</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Напоминания клиенту за сутки и за час</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Мини-приложение: услуга, время, контакты</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Ответы ИИ на частые вопросы</li>
+        </ul>
+        <p class="note">Это демо на примере вымышленной студии. Заявки в нём никуда не уходят: бот сам показывает, какой заявку увидит владелец и какие напоминания получит клиент.</p>
+        <a class="btn line" href="https://t.me/tbotfbot" target="_blank" rel="noopener">Открыть демо-бота<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 4. Монтаж -->
+<section class="sec" id="montazh">
+  <div class="wrap">
+    <p class="eyebrow">Монтаж</p>
+    <h2>Монтаж Reels и Shorts</h2>
+    <p class="lead">Собираю короткие ролики для экспертов и бизнеса: субтитры, графика, звук. Нажмите на обложку, ролик запустится здесь же.</p>
+
+    <div class="reels">
+      <article class="reel rv">
+        <div class="vframe">
+          <a href="https://maltode.github.io/montazh/media/showreel-montazh.mp4" data-rolik>
+            <img src="https://maltode.github.io/montazh/media/showreel-montazh.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Обложка шоурила: золотые надписи «Монтаж» и «Моушн» на тёмном фоне">
+            <span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+            <span class="dur">0:34</span>
+          </a>
+        </div>
+        <span class="kind">шоурил</span>
+        <h3>Монтаж и моушн</h3>
+        <p>Текст и переходы в бит музыки, анимация интерфейса, 3D-сцены.</p>
+      </article>
+
+      <article class="reel rv">
+        <div class="vframe">
+          <a href="https://maltode.github.io/montazh/media/reels-ekspert.mp4" data-rolik>
+            <img src="https://maltode.github.io/montazh/media/reels-ekspert.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Обложка ролика: спикер в серой футболке, за его головой крупные слова">
+            <span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+            <span class="dur">0:27</span>
+          </a>
+        </div>
+        <span class="kind">Reels эксперта</span>
+        <h3>Совет блогеру</h3>
+        <p>Слова за головой спикера, смена планов, наезды и звуки. Исходник: <a href="https://www.youtube.com/watch?v=e3CdQzj_lZk" target="_blank" rel="noopener">«Как сделать видео лучше»</a>, Самсонофф, <a href="https://creativecommons.org/licenses/by/4.0/deed.ru" target="_blank" rel="noopener">CC BY</a>. Монтаж, графика и звук мои.</p>
+      </article>
+
+      <article class="reel rv">
+        <div class="vframe">
+          <a href="https://maltode.github.io/montazh/media/otdelka-tv-zona.mp4" data-rolik>
+            <img src="https://maltode.github.io/montazh/media/otdelka-tv-zona.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Обложка ролика: эксперт в кресле на фоне ТВ-зоны с подсветкой">
+            <span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+            <span class="dur">0:36</span>
+          </a>
+        </div>
+        <span class="kind">Reels · ремонт</span>
+        <h3>ТВ-зона по шагам</h3>
+        <p>Эксперт стоит перед стеной, а она меняется с каждым шагом. Субтитры по словам, голос очищен от шума.</p>
+      </article>
+
+      <article class="reel rv">
+        <div class="vframe">
+          <a href="https://maltode.github.io/montazh/media/interier-premium.mp4" data-rolik>
+            <img src="https://maltode.github.io/montazh/media/interier-premium.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Обложка ролика: фасад виллы с бассейном на закате">
+            <span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+            <span class="dur">0:25</span>
+          </a>
+        </div>
+        <span class="kind">Reels · архитектура</span>
+        <h3>Интерьер из рендеров</h3>
+        <p>Медленная камера, чистая типографика, спокойная музыка. Концепт: объект вымышленный, рендеры сделаны нейросетью.</p>
+      </article>
+    </div>
+
+    <p class="after"><a class="go" href="https://maltode.github.io/montazh/" target="_blank" rel="noopener">Все работы по монтажу<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
+  </div>
+</section>
+
+<!-- 5. Услуги и цены -->
+<section class="sec" id="ceny">
+  <div class="wrap">
+    <p class="eyebrow">Цены</p>
+    <h2>Услуги и цены</h2>
+    <p class="lead">Цены указаны «от». Точную называю после короткого разговора о задаче.</p>
+
+    <div class="pgrid">
+      <div class="pgroup rv">
+        <h3>Сайты</h3>
+        <ul class="prices">
+          <li><b>Лендинг</b><strong><i>от</i> 10 000 ₽</strong><span>Одностраничный сайт: услуги и цены, фото, карта, кнопки мессенджеров.</span></li>
+          <li><b>Сайт с онлайн-записью или бронью</b><strong><i>от</i> 15 000 ₽</strong><span>Клиент выбирает услугу, день и время, заявка сразу приходит вам в Telegram.</span></li>
+          <li><b>Сайт-меню с корзиной</b><strong><i>от</i> 15 000 ₽</strong><span>Заказ уходит в Telegram, без комиссии агрегаторов.</span></li>
+          <li><b>Вёрстка по макету Figma</b><strong><i>от</i> 6 000 ₽</strong><span>Переношу готовый макет в код, с версией для телефона.</span></li>
+          <li><b>Правки и доработка сайта</b><strong><i>от</i> 2 500 ₽</strong><span>Новый блок, форма, тексты, вид на телефоне.</span></li>
+          <li><b>Аудит сайта</b><strong><i>от</i> 3 000 ₽</strong><span>Смотрю скорость, вид на телефоне и готовность к поиску. Отдаю список правок.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="pgroup rv">
+          <h3>Telegram-боты и заявки</h3>
+          <ul class="prices">
+            <li><b>Telegram-бот записи</b><strong><i>от</i> 5 000 ₽</strong><span>Запись в чате, напоминания клиентам, ответы на частые вопросы.</span></li>
+            <li><b>Бот с мини-приложением</b><strong><i>от</i> 12 000 ₽</strong><span>Запись в окне внутри Telegram: услуга, время, контакты.</span></li>
+            <li><b>ИИ-ассистент в Telegram</b><strong><i>от</i> 9 000 ₽</strong><span>Отвечает клиентам на частые вопросы по вашим данным.</span></li>
+            <li><b>Заявки с сайта в Telegram и таблицу</b><strong><i>от</i> 3 000 ₽</strong><span>Форма на сайте присылает заявку вам и записывает её в таблицу.</span></li>
+          </ul>
+        </div>
+        <div class="pgroup rv">
+          <h3>Монтаж</h3>
+          <ul class="prices">
+            <li><b>Монтаж Reels и Shorts</b><strong>1 200 ₽</strong><span>Цена за один ролик.</span></li>
+            <li><b>Монтаж видео для YouTube</b><strong>800 ₽</strong><span>Цена за минуту готового ролика.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Как работаю -->
+<section class="sec" id="poryadok">
+  <div class="wrap">
+    <p class="eyebrow">Порядок</p>
+    <h2>Как работаю</h2>
+
+    <div class="how">
+      <ol class="steps rv">
+        <li><span class="n">01</span><div><h3>Вы присылаете ссылку</h3><p>На соцсети или карточку в картах, и пару слов о задаче.</p></div></li>
+        <li><span class="n">02</span><div><h3>Собираю черновик <span class="nb">за 1–3 дня</span></h3><p>Первая версия на ваших фото и ценах. Смотрите её по ссылке с телефона.</p></div></li>
+        <li><span class="n">03</span><div><h3>Правки, домен и заявки</h3><p>Вносим правки, подключаю домен и заявки.</p></div></li>
+      </ol>
+      <div class="plus rv">
+        <h3>Чем удобно</h3>
+        <ul class="ticks">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Пишу сайт кодом, без конструктора. Он быстро открывается, ежемесячной платы за конструктор нет, сайт остаётся вашим.</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Сразу готовлю сайт к поиску и нейросетям: заголовки, описания, разметка, быстрая загрузка. Так Яндекс, Алиса и ChatGPT понимают, чем вы занимаетесь.</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Показываю результат до оплаты: сначала черновик, потом решение.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Контакты -->
+<section class="sec end" id="kontakty">
+  <div class="wrap">
+    <p class="eyebrow">Контакты</p>
+    <h2>Напишите в Telegram, обсудим задачу</h2>
+    <p class="lead">Пришлите ссылку на соцсети или карточку в картах и пару слов о том, что нужно. Назову цену и срок.</p>
+    <div class="acts">
+      <a class="btn" href="https://t.me/axtoya"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Написать @axtoya</a>
+      <a class="go" href="https://www.fl.ru/users/egorlopatnuk200/" target="_blank" rel="noopener">Профиль на FL.ru<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Егор. Сайты и Telegram-боты для малого бизнеса, монтаж коротких роликов. Страница написана кодом, без конструктора. Обновлено в ноябре 2026 года.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var doc = document.documentElement;
+
+  // Ролики: по нажатию на обложку ставим плеер на её место. Без скрипта ссылка просто откроет файл.
+  var roliki = document.querySelectorAll('a[data-rolik]');
+  for (var i = 0; i < roliki.length; i++) {
+    roliki[i].addEventListener('click', function (e) {
+      e.preventDefault();
+      var a = this;
+      var v = document.createElement('video');
+      v.src = a.href;
+      v.poster = a.querySelector('img').src;
+      v.controls = true;
+      v.autoplay = true;
+      v.playsInline = true;
+      v.setAttribute('aria-label', a.querySelector('img').alt);
+      // запустили один ролик: остальные ставим на паузу
+      v.addEventListener('play', function () {
+        var vse = document.querySelectorAll('.vframe video');
+        for (var j = 0; j < vse.length; j++) { if (vse[j] !== v) vse[j].pause(); }
+      });
+      a.parentNode.replaceChild(v, a);
+    });
+  }
+
+  // Появление блоков при прокрутке. Адрес с ?vse показывает всё сразу (для снимков).
+  var vse = location.search.indexOf('vse') > -1;
+  var tiho = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (vse || tiho || !('IntersectionObserver' in window)) return;
+  var bloki = document.querySelectorAll('.rv');
+  var otkliknulsya = false;
+  var io = new IntersectionObserver(function (zapisi) {
+    otkliknulsya = true;
+    for (var k = 0; k < zapisi.length; k++) {
+      if (zapisi[k].isIntersecting) { zapisi[k].target.classList.add('in'); io.unobserve(zapisi[k].target); }
+    }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  doc.classList.add('js');
+  for (var n = 0; n < bloki.length; n++) io.observe(bloki[n]);
+  // Страховка: если браузер за две секунды так и не сообщил, какие блоки видны, показываем всё сразу.
+  setTimeout(function () { if (!otkliknulsya) doc.classList.remove('js'); }, 2000);
+})();
+</script>
+</body>
+</html>
