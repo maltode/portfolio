@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Егор: сайты и Telegram-боты для малого бизнеса</title>
-<meta name="description" content="Делаю сайты и Telegram-ботов для малого бизнеса: заявки, запись и бронь приходят в Telegram. От 10 000 ₽, 1–3 дня, черновик до оплаты. Работы и цены.">
+<title>Егор: сайты и ИИ-помощники для бизнеса</title>
+<meta name="description" content="Делаю сайты с онлайн-записью и ИИ-помощников для сайта, мессенджеров и Авито. Сайт от 10 000 ₽ за 1–3 дня, черновик бесплатно, оплата за готовое.">
 <!-- Адрес сайта стоит в четырёх местах: canonical, og:url, og:image и JSON-LD ниже. Если адрес будет другой, заменить везде. -->
 <link rel="canonical" href="https://maltode.github.io/portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://maltode.github.io/portfolio/">
-<meta property="og:title" content="Егор: сайты и Telegram-боты для малого бизнеса">
-<meta property="og:description" content="Заявки, запись и бронь прямо в Telegram. От 10 000 ₽, 1–3 дня, черновик до оплаты.">
+<meta property="og:title" content="Егор: сайты и ИИ-помощники для бизнеса">
+<meta property="og:description" content="Сайты с онлайн-записью и ИИ-помощник для сайта, мессенджеров и Авито. Сайт от 10 000 ₽, черновик бесплатно, оплата за готовое.">
 <meta property="og:image" content="https://maltode.github.io/portfolio/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -186,9 +186,13 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
 .reel p a:hover { color: var(--text); }
 .after { margin-top: var(--s4); }
 
-/* Цены */
+/* ИИ-помощник: что делает и где работает */
+.pom { margin-top: var(--s6); }
+.pom .note { margin-top: var(--s3); }
+.pom .btn { margin-top: var(--s3); }
+
+/* Цены: на телефоне сайты, помощник, монтаж друг под другом */
 .pgrid { display: grid; gap: var(--s6); margin-top: var(--s6); }
-.pgroup + .pgroup { margin-top: var(--s6); }
 .prices { margin-top: var(--s2); border-bottom: 1px solid var(--line); }
 .prices li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s05) var(--s2); align-items: baseline; padding: var(--s2) 0; border-top: 1px solid var(--line); }
 .prices b { font-weight: 600; }
@@ -212,7 +216,7 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
 
 /* Телефон: главная кнопка во всю ширину */
 @media (max-width: 639px) {
-  .acts .btn, .ask .btn, .info .btn { width: 100%; }
+  .acts .btn, .ask .btn, .info .btn, .pom .btn { width: 100%; }
 }
 
 /* Планшет и шире */
@@ -231,7 +235,11 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
   .hero-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s8); margin-top: var(--s4); align-items: start; }
   .case { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s8); align-items: center; }
   .case.rev .shots { order: 2; }
-  .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s8); }
+  /* на компьютере: слева сайты и монтаж, справа помощник */
+  .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s8); align-items: start; }
+  .g-sajty { grid-column: 1; grid-row: 1; }
+  .g-pom { grid-column: 2; grid-row: 1 / span 2; }
+  .g-mont { grid-column: 1; grid-row: 2; }
   .how { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s8); }
 }
 
@@ -257,32 +265,26 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Егор",
-  "description": "Делаю сайты и Telegram-ботов для малого бизнеса, монтирую короткие ролики.",
+  "description": "Делаю сайты с онлайн-записью и ИИ-помощников для сайта, мессенджеров и Авито, монтирую короткие ролики.",
   "url": "https://maltode.github.io/portfolio/",
   "image": "https://maltode.github.io/portfolio/img/egor.jpg",
   "sameAs": [
-    "https://t.me/axtoya",
-    "https://www.fl.ru/users/egorlopatnuk200/"
+    "https://t.me/axtoya"
   ],
   "knowsAbout": [
-    "Сайты для малого бизнеса",
-    "Лендинги",
-    "Сайты с онлайн-записью и бронью",
-    "Telegram-боты",
-    "Мини-приложения Telegram",
+    "Сайты для бизнеса",
+    "Сайты с онлайн-записью",
+    "ИИ-помощники для сайта и мессенджеров",
+    "Подключение ИИ-помощника к Авито, Авто.ру и Дрому",
     "Монтаж Reels и Shorts"
   ],
   "makesOffer": [
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Лендинг для малого бизнеса" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 10000, "priceCurrency": "RUB" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Сайт с онлайн-записью или бронью" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 15000, "priceCurrency": "RUB" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Сайт-меню с корзиной" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 15000, "priceCurrency": "RUB" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Вёрстка по макету Figma" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 6000, "priceCurrency": "RUB" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Правки и доработка сайта" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 2500, "priceCurrency": "RUB" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Аудит сайта" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 3000, "priceCurrency": "RUB" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Telegram-бот записи" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 5000, "priceCurrency": "RUB" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Telegram-бот с мини-приложением" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 12000, "priceCurrency": "RUB" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ИИ-ассистент в Telegram" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 9000, "priceCurrency": "RUB" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Заявки с сайта в Telegram и таблицу" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 3000, "priceCurrency": "RUB" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Сайт" }, "price": 10000, "priceCurrency": "RUB" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Сайт «всё включено»: разделы, онлайн-запись, абонементы, личный кабинет" }, "price": 20000, "priceCurrency": "RUB" },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ИИ-помощник для сайта и мессенджеров" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 30000, "priceCurrency": "RUB" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Сайт и ИИ-помощник" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 45000, "priceCurrency": "RUB" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Подключение ИИ-помощника к Авито, Авто.ру или Дрому" }, "priceSpecification": { "@type": "UnitPriceSpecification", "price": 10000, "priceCurrency": "RUB", "unitText": "площадка" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Работа ИИ-помощника" }, "priceSpecification": { "@type": "UnitPriceSpecification", "minPrice": 5000, "priceCurrency": "RUB", "unitText": "месяц" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Монтаж Reels и Shorts" }, "priceSpecification": { "@type": "UnitPriceSpecification", "price": 1200, "priceCurrency": "RUB", "unitText": "ролик" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Монтаж видео для YouTube" }, "priceSpecification": { "@type": "UnitPriceSpecification", "price": 800, "priceCurrency": "RUB", "unitText": "минута готового ролика" } }
   ]
@@ -303,11 +305,11 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
 <header class="wrap top">
   <a class="me" href="#top">
     <img src="img/egor-192.webp" width="192" height="192" alt="Егор, фото">
-    <div><b>Егор</b><span>сайты, Telegram-боты, монтаж</span></div>
+    <div><b>Егор</b><span>сайты, ИИ-помощники, монтаж</span></div>
   </a>
   <nav class="nav" aria-label="Разделы страницы">
     <a href="#sajty">Сайты</a>
-    <a href="#boty">Боты</a>
+    <a href="#pomoshnik">ИИ-помощник</a>
     <a href="#montazh">Монтаж</a>
     <a href="#ceny">Цены</a>
     <a href="#kontakty">Контакты</a>
@@ -318,14 +320,14 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
 
 <!-- 1. Первый экран -->
 <section class="wrap hero">
-  <h1><span class="nb">Сайты и</span> <span class="nb">Telegram-боты</span> <span class="nb">для малого бизнеса</span></h1>
+  <h1><span class="nb">Сайты и</span> <span class="nb">ИИ-помощники</span> <span class="nb">для бизнеса</span></h1>
   <div class="hero-row">
     <div>
-      <p class="sub">Заявки, запись и бронь приходят вам прямо в Telegram. Сначала собираю черновик на ваших фото и ценах. Вы смотрите его с телефона и только потом решаете.</p>
+      <p class="sub">Сайт, на котором клиенты сами записываются, и ИИ-помощник, который отвечает им на сайте, в мессенджерах и на Авито. Черновик собираю бесплатно, на ваших фото и ценах. Платите, когда всё готово.</p>
       <ul class="facts" aria-label="Коротко об условиях">
-        <li class="g">от 10 000 ₽</li>
+        <li class="g">сайт от 10 000 ₽</li>
         <li>1–3 дня</li>
-        <li>черновик до оплаты</li>
+        <li>оплата за готовое</li>
       </ul>
       <div class="acts">
         <a class="btn" href="https://t.me/axtoya"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
@@ -333,9 +335,9 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
       </div>
     </div>
     <div class="fan">
-      <div class="k1"><img src="img/olymp-pole-1-800.webp" width="800" height="500" alt="Главный экран сайта студии пилона Olymp Pole"></div>
+      <div class="k1"><img src="img/nevskaya-1-800.webp" width="800" height="500" alt="Главный экран сайта кондитерской Nevskaya"></div>
       <div class="k2"><img src="img/dorama-1-800.webp" width="800" height="500" alt="Главный экран сайта-меню «Дорама»"></div>
-      <div class="k3"><img src="img/nevskaya-1-800.webp" width="800" height="500" alt="Главный экран сайта кондитерской Nevskaya"></div>
+      <div class="k3"><img src="img/olymp-pole-1-800.webp" width="800" height="500" alt="Главный экран сайта студии пилона Olymp Pole"></div>
     </div>
   </div>
 </section>
@@ -383,7 +385,7 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
         <input type="radio" name="s-olymp" id="s-olymp-2">
         <input type="radio" name="s-olymp" id="s-olymp-3">
         <div class="frame">
-          <img src="img/olymp-pole-1-800.webp" srcset="img/olymp-pole-1-800.webp 800w, img/olymp-pole-1-1400.webp 1400w" sizes="(min-width: 960px) 620px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Главный экран сайта студии пилона Olymp Pole: зал студии и кнопка записи на пробное занятие">
+          <img src="img/olymp-pole-1-800.webp" srcset="img/olymp-pole-1-800.webp 800w, img/olymp-pole-1-1400.webp 1400w" sizes="(min-width: 960px) 620px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Главный экран сайта студии пилона Olymp Pole: заголовок «Студия пилона на Боровой», кнопка записи и фото зала">
           <img src="img/olymp-pole-2-800.webp" srcset="img/olymp-pole-2-800.webp 800w, img/olymp-pole-2-1400.webp 1400w" sizes="(min-width: 960px) 620px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Расписание групп на неделю на сайте Olymp Pole: дни, время и сколько мест осталось">
           <img class="tel" src="img/olymp-pole-tel-640.webp" srcset="img/olymp-pole-tel-640.webp 640w, img/olymp-pole-tel-1000.webp 980w" sizes="(min-width: 600px) 520px, calc(100vw - 32px)" width="980" height="946" loading="lazy" decoding="async" alt="Сайт Olymp Pole на телефоне: главный экран и расписание групп">
         </div>
@@ -394,17 +396,17 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
         </div>
       </div>
       <div class="info">
-        <div class="tags"><span class="tag g">Оплаченный заказ</span><span class="kind">сайт студии с расписанием</span></div>
+        <div class="tags"><span class="tag g">Оплаченный заказ</span><span class="kind">сайт студии с записью и абонементами</span></div>
         <h3>Olymp Pole</h3>
         <p class="where">Студия пилона, Санкт-Петербург</p>
-        <p class="txt">Сайт студии с расписанием на неделю. Гость выбирает свой уровень, видит подходящие группы и сколько мест осталось, а на пробное занятие записывается без звонка.</p>
+        <p class="txt">Гость выбирает свой уровень, видит группы со свободными местами и записывается без звонка. Заявка приходит владелице в бота студии, а ученику бот напоминает о занятии накануне. Записи и абонементы владелица ведёт в своём кабинете.</p>
         <ul class="ticks">
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Группы по уровням</li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Расписание со свободными местами</li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Запись на пробное без звонка</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Расписание по уровням со свободными местами</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Запись без звонка и напоминания в Telegram</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Кабинет владелицы: записи и абонементы</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Работает на своём домене</li>
         </ul>
-        <p class="note">По ссылке и на снимках версия-черновик: расписание и цены в ней примерные.</p>
-        <a class="go" href="https://maltode.github.io/chernovik/olymp-pole/" target="_blank" rel="noopener">Открыть сайт Olymp Pole<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="go" href="https://olymppole.ru/" target="_blank" rel="noopener">Открыть olymppole.ru<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
       </div>
     </article>
   </div>
@@ -558,17 +560,41 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
     </div>
 
     <div class="ask rv">
-      <p><b>Хотите увидеть такой сайт для своего дела?</b>Пришлите ссылку на соцсети или карточку в картах. Соберу черновик на ваших фото и ценах, а вы решите, нужен ли он вам.</p>
+      <p><b>Хотите увидеть такой сайт для своего дела?</b>Пришлите ссылку на соцсети или карточку в картах. Назову цену и срок, и если подходит, бесплатно соберу черновик на ваших фото и ценах.</p>
       <a class="btn" href="https://t.me/axtoya"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
     </div>
   </div>
 </section>
 
-<!-- 3. Telegram-боты -->
-<section class="sec" id="boty">
+<!-- 3. ИИ-помощник и бот записи -->
+<section class="sec" id="pomoshnik">
   <div class="wrap">
-    <p class="eyebrow">Telegram-боты</p>
-    <h2>Бот, который сам записывает клиентов</h2>
+    <p class="eyebrow">ИИ-помощник</p>
+    <h2>Помощник, который отвечает клиентам <span class="nb">днём и ночью</span></h2>
+    <p class="lead">Работает на сайте, в мессенджерах и на Авито. Отвечает по вашим ценам и условиям, типовые вопросы закрывает сам, а человека зовёт, когда без него не обойтись.</p>
+
+    <div class="how pom">
+      <div class="rv">
+        <h3>Что он делает</h3>
+        <ul class="ticks">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Отвечает на вопросы о ценах, сроках и условиях, в том числе вечером и в выходные</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Берёт цифры только из ваших данных и ничего не придумывает</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Считает предварительную стоимость и собирает заявку</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Понимает голосовые сообщения</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Передаёт менеджеру договор, оплату, жалобу или просьбу позвать человека</span></li>
+        </ul>
+        <p class="note">Есть демо на примере компании, которая привозит машины из Японии: помощник подбирает машину по бюджету и считает предварительную цену. Ссылку пришлю в Telegram.</p>
+        <a class="btn line" href="https://t.me/axtoya"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Попросить демо</a>
+      </div>
+      <div class="plus rv">
+        <h3>Где работает</h3>
+        <ul class="ticks">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>На вашем сайте, в окне чата</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>В Telegram, в том числе прямо из аккаунта компании</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>На Авито, Авто.ру и Дроме, если у вас есть доступ к их API: тариф с API на Авито, кабинет дилера на Авто.ру, токен от менеджера Дрома</span></li>
+        </ul>
+      </div>
+    </div>
 
     <article class="case rv">
       <div class="shots">
@@ -585,6 +611,7 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
       </div>
       <div class="info">
         <div class="tags"><span class="tag">Демо</span><span class="kind">бот записи @tbotfbot</span></div>
+        <h3>Запись прямо в Telegram</h3>
         <p class="txt">Клиент выбирает услугу и время прямо в чате или в мини-приложении. Бот напоминает о встрече и отвечает на частые вопросы, а вам присылает заявку.</p>
         <ul class="ticks">
           <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Запись в чате, без переписки</li>
@@ -669,37 +696,31 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
   <div class="wrap">
     <p class="eyebrow">Цены</p>
     <h2>Услуги и цены</h2>
-    <p class="lead">Цены указаны «от». Точную называю после короткого разговора о задаче.</p>
+    <p class="lead">Платите один раз, когда всё готово: предоплаты нет, чек от самозанятого. Где стоит «от», точную цену назову, когда посмотрю ваши соцсети или карточку в картах.</p>
 
     <div class="pgrid">
-      <div class="pgroup rv">
+      <div class="pgroup g-sajty rv">
         <h3>Сайты</h3>
         <ul class="prices">
-          <li><b>Лендинг</b><strong><i>от</i> 10 000 ₽</strong><span>Одностраничный сайт: услуги и цены, фото, карта, кнопки мессенджеров.</span></li>
-          <li><b>Сайт с онлайн-записью или бронью</b><strong><i>от</i> 15 000 ₽</strong><span>Клиент выбирает услугу, день и время, заявка сразу приходит вам в Telegram.</span></li>
-          <li><b>Сайт-меню с корзиной</b><strong><i>от</i> 15 000 ₽</strong><span>Заказ уходит в Telegram, без комиссии агрегаторов.</span></li>
-          <li><b>Вёрстка по макету Figma</b><strong><i>от</i> 6 000 ₽</strong><span>Переношу готовый макет в код, с версией для телефона.</span></li>
-          <li><b>Правки и доработка сайта</b><strong><i>от</i> 2 500 ₽</strong><span>Новый блок, форма, тексты, вид на телефоне.</span></li>
-          <li><b>Аудит сайта</b><strong><i>от</i> 3 000 ₽</strong><span>Смотрю скорость, вид на телефоне и готовность к поиску. Отдаю список правок.</span></li>
+          <li><b>Сайт</b><strong>10 000 ₽</strong><span>Сайт по черновику: услуги и цены, фото, карта, кнопки мессенджеров. Дизайн обсуждаем до сборки, а мелкие правки потом вношу бесплатно: цены, фото, тексты.</span></li>
+          <li><b>Сайт «всё включено»</b><strong>20 000 ₽</strong><span>Несколько удобных разделов вместо одной длинной страницы. Клиенты сами записываются онлайн и получают напоминание о визите, а вы видите записи и абонементы в своём кабинете, как у Olymp Pole.</span></li>
         </ul>
       </div>
-      <div>
-        <div class="pgroup rv">
-          <h3>Telegram-боты и заявки</h3>
-          <ul class="prices">
-            <li><b>Telegram-бот записи</b><strong><i>от</i> 5 000 ₽</strong><span>Запись в чате, напоминания клиентам, ответы на частые вопросы.</span></li>
-            <li><b>Бот с мини-приложением</b><strong><i>от</i> 12 000 ₽</strong><span>Запись в окне внутри Telegram: услуга, время, контакты.</span></li>
-            <li><b>ИИ-ассистент в Telegram</b><strong><i>от</i> 9 000 ₽</strong><span>Отвечает клиентам на частые вопросы по вашим данным.</span></li>
-            <li><b>Заявки с сайта в Telegram и таблицу</b><strong><i>от</i> 3 000 ₽</strong><span>Форма на сайте присылает заявку вам и записывает её в таблицу.</span></li>
-          </ul>
-        </div>
-        <div class="pgroup rv">
-          <h3>Монтаж</h3>
-          <ul class="prices">
-            <li><b>Монтаж Reels и Shorts</b><strong>1 200 ₽</strong><span>Цена за один ролик.</span></li>
-            <li><b>Монтаж видео для YouTube</b><strong>800 ₽</strong><span>Цена за минуту готового ролика.</span></li>
-          </ul>
-        </div>
+      <div class="pgroup g-pom rv">
+        <h3>ИИ-помощник</h3>
+        <ul class="prices">
+          <li><b>ИИ-помощник</b><strong><i>от</i> 30 000 ₽</strong><span>Для вашего сайта, Telegram или другого мессенджера. Настраиваю на ваших ценах и условиях, несложные правки входят.</span></li>
+          <li><b>Сайт и ИИ-помощник</b><strong><i>от</i> 45 000 ₽</strong><span>Новый сайт и помощник на нём одним заказом.</span></li>
+          <li><b>Авито, Авто.ру или Дром</b><strong>+10 000 ₽</strong><span>Подключение помощника к одной площадке, разово. Нужен доступ к API из вашего кабинета.</span></li>
+          <li><b>Работа помощника, в месяц</b><strong><i>от</i> 5 000 ₽</strong><span>5 000 ₽ до 1 500 сообщений клиентов, 9 000 ₽ до 3 000. Первый месяц входит в цену помощника.</span></li>
+        </ul>
+      </div>
+      <div class="pgroup g-mont rv">
+        <h3>Монтаж</h3>
+        <ul class="prices">
+          <li><b>Монтаж Reels и Shorts</b><strong>1 200 ₽</strong><span>Цена за один ролик.</span></li>
+          <li><b>Монтаж видео для YouTube</b><strong>800 ₽</strong><span>Цена за минуту готового ролика.</span></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -714,15 +735,17 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
     <div class="how">
       <ol class="steps rv">
         <li><span class="n">01</span><div><h3>Вы присылаете ссылку</h3><p>На соцсети или карточку в картах, и пару слов о задаче.</p></div></li>
-        <li><span class="n">02</span><div><h3>Собираю черновик <span class="nb">за 1–3 дня</span></h3><p>Первая версия на ваших фото и ценах. Смотрите её по ссылке с телефона.</p></div></li>
-        <li><span class="n">03</span><div><h3>Правки, домен и заявки</h3><p>Вносим правки, подключаю домен и заявки.</p></div></li>
+        <li><span class="n">02</span><div><h3>Называю цену и срок</h3><p>Если подходит, бесплатно собираю черновик на ваших фото и ценах. Смотрите его по ссылке с телефона.</p></div></li>
+        <li><span class="n">03</span><div><h3>Правки, домен и заявки</h3><p>Доводим дизайн и тексты, подключаю домен и заявки. Обычно сайт готов <span class="nb">за 1–3 дня</span>.</p></div></li>
+        <li><span class="n">04</span><div><h3>Оплата за готовое</h3><p>Платите, когда всё готово и нравится. С ИИ-помощником так же: сначала демо, оплата за готового помощника.</p></div></li>
       </ol>
       <div class="plus rv">
         <h3>Чем удобно</h3>
         <ul class="ticks">
           <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Пишу сайт кодом, без конструктора. Он быстро открывается, ежемесячной платы за конструктор нет, сайт остаётся вашим.</span></li>
           <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Сразу готовлю сайт к поиску и нейросетям: заголовки, описания, разметка, быстрая загрузка. Так Яндекс, Алиса и ChatGPT понимают, чем вы занимаетесь.</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Показываю результат до оплаты: сначала черновик, потом решение.</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Черновик не подошёл, вы ничего не должны.</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Пишете мне напрямую, без менеджеров и звонков: всё решаем в переписке.</span></li>
         </ul>
       </div>
     </div>
@@ -737,7 +760,6 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
     <p class="lead">Пришлите ссылку на соцсети или карточку в картах и пару слов о том, что нужно. Назову цену и срок.</p>
     <div class="acts">
       <a class="btn" href="https://t.me/axtoya"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Написать @axtoya</a>
-      <a class="go" href="https://www.fl.ru/users/egorlopatnuk200/" target="_blank" rel="noopener">Профиль на FL.ru<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
     </div>
   </div>
 </section>
@@ -746,7 +768,7 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
 
 <footer class="foot">
   <div class="wrap">
-    <p>Егор. Сайты и Telegram-боты для малого бизнеса, монтаж коротких роликов. Страница написана кодом, без конструктора. Обновлено в ноябре 2026 года.</p>
+    <p>Егор. Сайты и ИИ-помощники для бизнеса, монтаж коротких роликов. Страница написана кодом, без конструктора. Обновлено в декабре 2026 года.</p>
   </div>
 </footer>
 
