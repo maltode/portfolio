@@ -47,7 +47,7 @@
   --serif: "Noto Serif Display", Georgia, "Times New Roman", serif;
   --gut: 16px;
   /* цвет маркера под словами в заголовках */
-  --hl: var(--accent);
+  --hl: #F6B3A3;
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -74,16 +74,17 @@ h1, h2 { font-family: var(--serif); font-weight: 500; text-wrap: balance; }
 h1 { font-size: var(--fs-xl); line-height: 1.04; letter-spacing: -.025em; margin-top: var(--s2); }
 h2 { font-size: var(--fs-l); line-height: 1.1; letter-spacing: -.015em; margin-top: var(--s2); max-width: 22em; }
 h3 { font-size: var(--fs-m); font-weight: 600; line-height: 1.3; }
-/* слово под маркером: полоса от верха строчных букв до чуть ниже строки (у этого шрифта строчные занимают 39–79 % высоты строки) */
+/* слово под маркером: светлая полоса под нижней частью букв, как маркером от руки */
 h1 em, h2 em {
   font-style: normal;
   padding: 0 .08em;
   margin: 0 -.04em;
   border-radius: .08em;
-  background: linear-gradient(transparent 36%, var(--hl) 36%, var(--hl) 90%, transparent 90%);
+  background: linear-gradient(transparent 60%, var(--hl) 60%, var(--hl) 92%, transparent 92%);
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 h1 em { white-space: nowrap; }
+h2 em { background: linear-gradient(transparent 72%, var(--hl) 72%, var(--hl) 96%, transparent 96%); }
 .lead { color: var(--muted); max-width: 40em; margin-top: var(--s2); }
 .note { color: var(--muted); font-size: var(--fs-s); margin-top: var(--s2); max-width: 44em; }
 .sec { padding-block: var(--s8); }
