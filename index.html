@@ -200,6 +200,12 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
 .prices strong { grid-column: 2; grid-row: 1; font-weight: 800; white-space: nowrap; }
 .prices strong i { font-style: normal; font-weight: 400; color: var(--muted); }
 
+/* Боты: экран сверху карточки, вкладки как у снимков сайтов */
+.bot .shots { margin-bottom: var(--s3); }
+.frame.one img { display: block; }
+.bot .btn { margin-top: var(--s3); }
+.bot .note { margin-top: var(--s2); }
+
 /* Как работаю */
 .how { display: grid; gap: var(--s6); margin-top: var(--s6); }
 .steps { display: grid; gap: var(--s3); }
@@ -216,13 +222,16 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
 
 /* Телефон: главная кнопка во всю ширину */
 @media (max-width: 639px) {
-  .acts .btn, .ask .btn, .info .btn, .pom .btn { width: 100%; }
+  .acts .btn, .ask .btn, .info .btn, .pom .btn, .bot .btn { width: 100%; }
+  .plus.bot { padding: var(--s2); }
 }
 
 /* Планшет и шире */
 @media (min-width: 760px) {
   .nav { display: flex; }
   .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bot .frame { padding: var(--s3) 0; }
+  .bot .frame img { width: min(100% - 2 * var(--s3), 400px); margin-inline: auto; border-radius: var(--r-s); }
   .reels { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
   .ask { grid-template-columns: minmax(0, 1fr) auto; padding: var(--s4); }
   .sec { padding: var(--s12) 0; }
@@ -633,59 +642,136 @@ h3 { font-weight: 800; font-size: var(--fs-h); line-height: 1.25; }
     <p class="eyebrow">Боты и автоматизации</p>
     <h2>Telegram-боты и <span class="nb">рутина без рук</span></h2>
     <p class="lead">Запись, заявки, продажа материалов и отчёты. Под вашу задачу также делаю платные вопросы эксперту и напоминания об оплате.</p>
+    <p class="note">Так это выглядит в Telegram: экраны собраны по текстам и кнопкам из кода ботов, имена и данные вымышленные. Снимки сайтов настоящие.</p>
     <div class="grid2">
-      <article class="plus rv">
-        <div class="tags"><span class="kind">студия пилона, Петербург</span></div>
-        <h3>Бот записи и абонементов</h3>
-        <ul class="ticks">
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Запись на занятие, где видны свободные места</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Абонемент с остатком и отметками о занятиях</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Напоминания и кнопка «Не смогу прийти»</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Каждый вечер сводка владелице</span></li>
-        </ul>
-      </article>
-      <article class="plus rv">
-        <div class="tags"><span class="kind">центр «Равновесие»</span></div>
-        <h3>Заявки с сайта в Telegram</h3>
-        <ul class="ticks">
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Заявка приходит владельцу сразу после отправки</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Занятое время можно закрыть прямо в боте</span></li>
-        </ul>
-      </article>
-      <article class="plus rv">
-        <div class="tags"><span class="kind">бот психолога</span></div>
-        <h3>От ролика до записи</h3>
-        <ul class="ticks">
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Человек пишет кодовое слово из ролика и получает материал</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Записывается на разбор прямо в боте</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Психологу приходит уведомление, человеку напоминание</span></li>
-        </ul>
-      </article>
-      <article class="plus rv">
-        <div class="tags"><span class="kind">бот психолога</span></div>
-        <h3>Продажа материалов</h3>
-        <ul class="ticks">
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Кнопка «Купить» прямо в боте</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Когда оплата подтверждена, бот сам присылает PDF</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Запись на групповую практику</span></li>
-        </ul>
-      </article>
-      <article class="plus rv">
-        <div class="tags"><span class="kind">автоматизация</span></div>
-        <h3>Отчёт по трендам раз в неделю</h3>
-        <ul class="ticks">
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Что набирает просмотры в нише и что ищут люди</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Приходит в Telegram сам, без ручного сбора</span></li>
-        </ul>
-      </article>
-      <article class="plus rv">
-        <div class="tags"><span class="kind">автоматизация</span></div>
-        <h3>Созвоны и голосовые в задачи</h3>
-        <ul class="ticks">
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Расшифровываю запись</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Из неё: краткий итог, договорённости и список задач</span></li>
-        </ul>
-      </article>
+    <article class="plus bot rv">
+      <div class="shots">
+        <input type="radio" name="s-op" id="s-op-1" checked>
+        <input type="radio" name="s-op" id="s-op-2">
+        <input type="radio" name="s-op" id="s-op-3">
+        <div class="frame">
+          <img src="img/boty-op-vl-560.webp" srcset="img/boty-op-vl-560.webp 560w, img/boty-op-vl-960.webp 960w" sizes="(min-width: 760px) 400px, calc(100vw - 64px)" width="960" height="1200" loading="lazy" decoding="async" alt="Бот студии в Telegram: карточка записи с сайта с абонементом и числом занятых мест, кнопки «Подтвердить» и «Отменить», вечером сводка на завтра">
+          <img src="img/boty-op-uch-560.webp" srcset="img/boty-op-uch-560.webp 560w, img/boty-op-uch-960.webp 960w" sizes="(min-width: 760px) 400px, calc(100vw - 64px)" width="960" height="1200" loading="lazy" decoding="async" alt="Бот студии в Telegram: напоминание ученице накануне с кнопками «Приду» и «Не смогу», ниже её записи и остаток абонемента">
+          <img src="img/boty-op-sajt-560.webp" srcset="img/boty-op-sajt-560.webp 560w, img/boty-op-sajt-960.webp 960w" sizes="(min-width: 760px) 400px, calc(100vw - 64px)" width="960" height="1200" loading="lazy" decoding="async" alt="Снимок сайта студии: расписание групп по дням, у каждого занятия число свободных мест и кнопка «Записаться»">
+        </div>
+        <div class="tabs">
+          <label for="s-op-1">Владелице</label>
+          <label for="s-op-2">Ученице</label>
+          <label for="s-op-3">На сайте</label>
+        </div>
+      </div>
+      <div class="tags"><span class="kind">студия пилона, Петербург</span></div>
+      <h3>Бот записи и абонементов</h3>
+      <ul class="ticks">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Запись на занятие, где видны свободные места</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Абонемент с остатком и отметками о занятиях</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Напоминание накануне, кнопка «Не&nbsp;смогу» освобождает место</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Каждый вечер сводка владелице</span></li>
+      </ul>
+      <a class="btn line" href="https://olymppole.ru/#raspisanie" target="_blank" rel="noopener">Расписание на сайте<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+    </article>
+    <article class="plus bot rv">
+      <div class="shots">
+        <input type="radio" name="s-rv" id="s-rv-1" checked>
+        <input type="radio" name="s-rv" id="s-rv-2">
+        <input type="radio" name="s-rv" id="s-rv-3">
+        <div class="frame">
+          <img src="img/boty-rv-zay-560.webp" srcset="img/boty-rv-zay-560.webp 560w, img/boty-rv-zay-960.webp 960w" sizes="(min-width: 760px) 400px, calc(100vw - 64px)" width="960" height="1200" loading="lazy" decoding="async" alt="Бот центра в Telegram: заявка с сайта с услугой, временем, именем и телефоном, кнопки «Связалась» и «Отменить запись», ниже список последних заявок">
+          <img src="img/boty-rv-vremya-560.webp" srcset="img/boty-rv-vremya-560.webp 560w, img/boty-rv-vremya-960.webp 960w" sizes="(min-width: 760px) 400px, calc(100vw - 64px)" width="960" height="1200" loading="lazy" decoding="async" alt="Бот центра в Telegram: часы дня кнопками, занятые отмечены замком, и закрытие времени сообщением «занято 18.12 15:00 16:00»">
+          <img src="img/boty-rv-sajt-560.webp" srcset="img/boty-rv-sajt-560.webp 560w, img/boty-rv-sajt-960.webp 960w" sizes="(min-width: 760px) 400px, calc(100vw - 64px)" width="960" height="1200" loading="lazy" decoding="async" alt="Снимок сайта центра: шаг «Выберите время» в онлайн-записи, дни и свободные часы">
+        </div>
+        <div class="tabs">
+          <label for="s-rv-1">Заявка</label>
+          <label for="s-rv-2">Закрыть время</label>
+          <label for="s-rv-3">На сайте</label>
+        </div>
+      </div>
+      <div class="tags"><span class="kind">центр «Равновесие»</span></div>
+      <h3>Заявки с сайта в Telegram</h3>
+      <ul class="ticks">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Заявка приходит владельцу сразу после отправки</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Время из заявки сразу пропадает с сайта</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Занятое время можно закрыть кнопками или сообщением</span></li>
+      </ul>
+      <a class="btn line" href="https://ravnovesie-center.ru/#zapis" target="_blank" rel="noopener">Запись на сайте<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+    </article>
+    <article class="plus bot rv">
+      <div class="shots">
+        <input type="radio" name="s-ps" id="s-ps-1" checked>
+        <input type="radio" name="s-ps" id="s-ps-2">
+        <input type="radio" name="s-ps" id="s-ps-3">
+        <div class="frame">
+          <img src="img/boty-ps-mat-560.webp" srcset="img/boty-ps-mat-560.webp 560w, img/boty-ps-mat-960.webp 960w" sizes="(min-width: 760px) 400px, calc(100vw - 64px)" width="960" height="1200" loading="lazy" decoding="async" alt="Бот психолога в Telegram: просьба подписаться на канал с кнопками «Подписаться» и «Я подписался», затем разбор «Как отпустить любую обиду: 3 шага»">
+          <img src="img/boty-ps-zap-560.webp" srcset="img/boty-ps-zap-560.webp 560w, img/boty-ps-zap-960.webp 960w" sizes="(min-width: 760px) 400px, calc(100vw - 64px)" width="960" height="1200" loading="lazy" decoding="async" alt="Бот психолога в Telegram: свободные окна кнопками, вопрос «Как к вам обращаться?» и подтверждение записи на созвон в Zoom">
+          <img src="img/boty-ps-nap-560.webp" srcset="img/boty-ps-nap-560.webp 560w, img/boty-ps-nap-960.webp 960w" sizes="(min-width: 760px) 400px, calc(100vw - 64px)" width="960" height="1200" loading="lazy" decoding="async" alt="Бот психолога в Telegram: напоминание в день созвона с кнопкой «Подтверждаю» и ссылка на Zoom перед началом">
+        </div>
+        <div class="tabs">
+          <label for="s-ps-1">Материал</label>
+          <label for="s-ps-2">Запись</label>
+          <label for="s-ps-3">Напоминание</label>
+        </div>
+      </div>
+      <div class="tags"><span class="kind">бот психолога</span></div>
+      <h3>От ролика до записи</h3>
+      <ul class="ticks">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Человек пишет кодовое слово из ролика и получает ссылку на бота</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Бот присылает материал после подписки на канал</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Запись на бесплатный созвон прямо в боте</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Человеку напоминание и ссылка на Zoom, психологу уведомление о записи</span></li>
+      </ul>
+      <p class="note">Запись и напоминания можно попробовать в демо-боте на примере вымышленной студии.</p>
+      <a class="btn line" href="https://t.me/tbotfbot" target="_blank" rel="noopener">Запись в демо-боте<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+    </article>
+    <article class="plus bot rv">
+      <div class="shots">
+        <input type="radio" name="s-mt" id="s-mt-1" checked>
+        <input type="radio" name="s-mt" id="s-mt-2">
+        <input type="radio" name="s-mt" id="s-mt-3">
+        <div class="frame">
+          <img src="img/boty-mt-kup-560.webp" srcset="img/boty-mt-kup-560.webp 560w, img/boty-mt-kup-960.webp 960w" sizes="(min-width: 760px) 400px, calc(100vw - 64px)" width="960" height="1200" loading="lazy" decoding="async" alt="Бот психолога в Telegram: описание набора карточек в PDF с ценой и кнопкой «Купить»">
+          <img src="img/boty-mt-vl-560.webp" srcset="img/boty-mt-vl-560.webp 560w, img/boty-mt-vl-960.webp 960w" sizes="(min-width: 760px) 400px, calc(100vw - 64px)" width="960" height="1200" loading="lazy" decoding="async" alt="Бот психолога в Telegram: уведомление владелице «Хотят купить набор» с кнопкой «Оплата пришла, отправить набор»">
+          <img src="img/boty-mt-pdf-560.webp" srcset="img/boty-mt-pdf-560.webp 560w, img/boty-mt-pdf-960.webp 960w" sizes="(min-width: 760px) 400px, calc(100vw - 64px)" width="960" height="1200" loading="lazy" decoding="async" alt="Бот психолога в Telegram: покупательнице «Записала», а после оплаты бот присылает PDF-файл набора">
+        </div>
+        <div class="tabs">
+          <label for="s-mt-1">Покупка</label>
+          <label for="s-mt-2">Владелице</label>
+          <label for="s-mt-3">Получение</label>
+        </div>
+      </div>
+      <div class="tags"><span class="kind">бот психолога</span></div>
+      <h3>Продажа материалов</h3>
+      <ul class="ticks">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Кнопка «Купить» прямо в боте</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Вам приходит заявка, после оплаты жмёте кнопку, и бот сам присылает PDF</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Запись на групповую практику со счётчиком мест и напоминаниями</span></li>
+      </ul>
+    </article>
+    <article class="plus bot rv">
+      <div class="shots"><div class="frame one"><img src="img/boty-tr-560.webp" srcset="img/boty-tr-560.webp 560w, img/boty-tr-960.webp 960w" sizes="(min-width: 760px) 400px, calc(100vw - 64px)" width="960" height="1200" loading="lazy" decoding="async" alt="Отчёт в рабочем чате Telegram: ролики похожих каналов, которые набрали больше обычного, новые подсказки поиска YouTube, инфоповоды и что сделать"></div></div>
+      <div class="tags"><span class="kind">автоматизация</span></div>
+      <h3>Отчёт по трендам раз в неделю</h3>
+      <ul class="ticks">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Ролики похожих каналов, которые набрали больше обычного</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Что ищут люди и инфоповоды по теме</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Приходит в Telegram сам, без ручного сбора</span></li>
+      </ul>
+    </article>
+    <article class="plus bot rv">
+      <div class="shots"><div class="frame one"><img src="img/boty-sz-560.webp" srcset="img/boty-sz-560.webp 560w, img/boty-sz-960.webp 960w" sizes="(min-width: 760px) 400px, calc(100vw - 64px)" width="960" height="1200" loading="lazy" decoding="async" alt="Пример итога созвона: главное, договорённости, задачи с именами и сроками, открытый вопрос"></div></div>
+      <div class="tags"><span class="kind">автоматизация</span></div>
+      <h3>Созвоны и голосовые в задачи</h3>
+      <ul class="ticks">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Расшифровываю запись</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Из неё: краткий итог, договорённости и список задач</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>У каждой задачи кто и когда, а если срок не назвали, так и пишу</span></li>
+      </ul>
+      <p class="note">Пример итога: созвон вымышленный.</p>
+    </article>
+    </div>
+
+    <div class="ask rv">
+      <p><b>Нужен бот под вашу задачу?</b>Опишите, что сейчас делаете вручную. Подскажу, что можно отдать боту, и назову цену и срок.</p>
+      <a class="btn" href="https://t.me/axtoya"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
     </div>
   </div>
 </section>
