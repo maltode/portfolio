@@ -377,6 +377,8 @@ h2.big { font-size: var(--fs-xl); line-height: 1.02; letter-spacing: -.03em; max
 @media (max-width: 639px) {
   .acts .btn, .pom-info .btn, .kontakty .btn, .btn.wide, .ask-card .btn { width: 100%; }
   .acts .go { margin-inline: auto; }
+  /* «Уточнить цену в личке» отдельной строкой, обе кнопки рядом под ней */
+  .svyaz > span { flex-basis: 100%; }
 }
 
 /* ---------- Планшет ---------- */
