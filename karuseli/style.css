@@ -70,7 +70,7 @@ h3{font-size:var(--fs-l);font-weight:600;line-height:1.25;letter-spacing:-.01em}
 /* листалка */
 .kar{position:relative;min-width:0;--w:100%}
 .kar .lenta{gap:var(--g,0px)}
-.kar .lenta>img{flex:none;width:var(--w);scroll-snap-align:start;scroll-snap-stop:always;user-select:none}
+.kar .lenta>img{flex:none;width:var(--w);scroll-snap-align:start;scroll-snap-stop:always;-webkit-user-select:none;user-select:none}
 .kar .lenta.tyanut{scroll-snap-type:none;cursor:grabbing}
 .kar .lenta:focus-visible{outline-offset:-3px}
 .set-f>.kar,.set-p>.kar{margin-inline:calc(-1*var(--gut))}
@@ -99,7 +99,7 @@ h3{font-size:var(--fs-l);font-weight:600;line-height:1.25;letter-spacing:-.01em}
 .telefony h3{margin-top:var(--s2)}
 .tel{position:relative;padding:8px;border-radius:40px;background:#071712;box-shadow:0 0 0 1px var(--line)}
 .tel .lenta{border-radius:32px;touch-action:pan-x pan-y}
-.tel .lenta>img{flex:none;width:100%;scroll-snap-align:start;scroll-snap-stop:always;user-select:none}
+.tel .lenta>img{flex:none;width:100%;scroll-snap-align:start;scroll-snap-stop:always;-webkit-user-select:none;user-select:none}
 .tel .lenta:focus-visible{outline-offset:-3px;border-radius:32px}
 .pol{position:absolute;left:24px;right:24px;top:20px;display:flex;gap:4px;pointer-events:none}
 .pol i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.4);box-shadow:0 0 3px rgba(0,0,0,.35)}.pol i.on{background:#fff}
