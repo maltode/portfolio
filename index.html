@@ -85,8 +85,8 @@
       <span><b>Malto</b><small>Егор<span class="pc"> · сайты, ИИ-помощники, боты</span></small></span>
     </a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#pomoshnik">Помощник</a>
       <a href="#sajty">Сайты</a>
+      <a href="#pomoshnik">Помощник</a>
       <a href="#montazh">Монтаж</a>
       <a href="karuseli/">Карусели</a>
       <a href="#ceny">Цены</a>
@@ -140,73 +140,10 @@
     </div>
   </section>
 
-<!-- ============ 01. ИИ-помощник и запись в Telegram ============ -->
-<section class="sec" id="pomoshnik">
-  <div class="wrap">
-    <p class="sh"><span class="n">01</span>ИИ-помощник</p>
-    <h2>Отвечает клиентам <em>днём и ночью</em></h2>
-    <p class="lead">Работает на сайте, в мессенджерах и на Авито. Отвечает по вашим ценам и условиям, типовые вопросы закрывает сам, а человека зовёт, когда без него не обойтись.</p>
-
-    <div class="pom">
-      <!-- Сцена переписки: сообщения появляются по очереди, когда блок виден -->
-      <figure class="chat rv" id="chat">
-        <div class="chat-top" aria-hidden="true"><span class="ava"><svg class="i"><use href="#i-chat"/></svg></span><span><b>ИИ-помощник</b><small>на сайте и в мессенджерах</small></span></div>
-        <div class="chat-body">
-          <div class="m in" style="--d:.1s"><p>Здравствуйте! Сколько стоит и можно записаться на субботу?</p><time>23:47</time></div>
-          <div class="m out stack" style="--d:.7s; --t:1.4s">
-            <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="say"><p>Здравствуйте! Стоимость <span class="slot-chip">по вашему прайсу</span>. В субботу есть <span class="slot-chip">время из расписания</span>. Оставить заявку?</p><time>23:47</time></div>
-          </div>
-          <div class="m in voice" style="--d:2.8s"><span class="play-ic"><svg class="i"><use href="#i-play"/></svg></span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="vl">голосовое</span><time>23:48</time></div>
-          <div class="m out stack" style="--d:3.5s; --t:4.2s">
-            <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="say"><p>Понял голосовое: суббота, вечер. Собрал заявку, администратор подтвердит запись здесь же.</p><time>23:48</time></div>
-          </div>
-          <div class="m sys" style="--d:5.2s"><svg class="i" aria-hidden="true"><use href="#i-forward"/></svg>Оплату передал менеджеру</div>
-        </div>
-        <figcaption>Пример переписки. Цены и время помощник берёт только из ваших данных и ничего не придумывает.</figcaption>
-      </figure>
-
-      <div class="pom-info rv">
-        <h3>Что он делает</h3>
-        <ul class="ticks">
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Отвечает на вопросы о ценах, сроках и условиях, в том числе вечером и в выходные</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Считает предварительную стоимость и собирает заявку</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Понимает голосовые сообщения</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Передаёт менеджеру договор, оплату, жалобу или просьбу позвать человека</span></li>
-        </ul>
-        <h3 class="mt">Где работает</h3>
-        <ul class="chan">
-          <li><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>На вашем сайте</li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>В Telegram</li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-car"/></svg>Авито, Авто.ру, Дром</li>
-        </ul>
-        <p class="note">Для площадок нужен доступ к их API из вашего кабинета. Есть демо помощника для компании, которая привозит машины из Японии: подбирает машину по бюджету и считает предварительную цену. Ссылку пришлю в Telegram.</p>
-        <a class="btn line" href="https://t.me/axtoya"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Попросить демо</a>
-      </div>
-    </div>
-
-    <!-- Запись прямо в Telegram: настоящий снимок демо-бота -->
-    <div class="tgz rv">
-      <div class="tgz-shot">
-        <img src="img/bot-chat-640.webp" srcset="img/bot-chat-640.webp 640w, img/bot-chat-1000.webp 1000w" sizes="(min-width: 960px) 480px, calc(100vw - 64px)" width="1000" height="904" loading="lazy" decoding="async" alt="Демо-бот записи в Telegram: выбор услуги в чате, подтверждение записи, заявка владельцу и напоминание клиенту">
-      </div>
-      <div class="tgz-text">
-        <div class="tags"><span class="tag">Демо</span><span class="kind">бот записи @tbotfbot</span></div>
-        <h3>Запись прямо в Telegram</h3>
-        <p>Клиент выбирает услугу и время в чате или в мини-приложении. Вам приходит заявка, клиенту напоминание за сутки и за час, а на частые вопросы бот отвечает сам.</p>
-        <p class="note">Демо на примере вымышленной студии: заявки никуда не уходят, бот сам показывает, что увидит владелец.</p>
-        <a class="go" href="https://t.me/tbotfbot" target="_blank" rel="noopener">Открыть демо-бота<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
-        <p class="more">Ещё делаю Telegram-ботов под задачу: заявки с сайта, абонементы, продажа материалов, отчёты. <a href="raboty/#boty">Примеры ботов</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 02. Сайты ============ -->
+<!-- ============ 01. Сайты ============ -->
 <section class="sec" id="sajty">
   <div class="wrap">
-    <p class="sh"><span class="n">02</span>Сайты</p>
+    <p class="sh"><span class="n">01</span>Сайты</p>
     <h2>Найдите сайт <em>для своего дела</em></h2>
     <p class="lead">Первые два уже работают у клиентов. Остальные девять я собрал как примеры: откройте и подвигайте пальцем.</p>
 
@@ -376,6 +313,69 @@
     </div>
     <p class="note">Студии в примерах вымышлены, цены там для показа, заявки никуда не уходят. На вашем сайте заявки приходят вам. Сколько стоит сайт с примеркой или расчётом, назову до начала работы.</p>
     <a class="btn line wide" href="raboty/">Все работы и боты<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ 02. ИИ-помощник и запись в Telegram ============ -->
+<section class="sec" id="pomoshnik">
+  <div class="wrap">
+    <p class="sh"><span class="n">02</span>ИИ-помощник</p>
+    <h2>Отвечает клиентам <em>днём и ночью</em></h2>
+    <p class="lead">Работает на сайте, в мессенджерах и на Авито. Отвечает по вашим ценам и условиям, типовые вопросы закрывает сам, а человека зовёт, когда без него не обойтись.</p>
+
+    <div class="pom">
+      <!-- Сцена переписки: сообщения появляются по очереди, когда блок виден -->
+      <figure class="chat rv" id="chat">
+        <div class="chat-top" aria-hidden="true"><span class="ava"><svg class="i"><use href="#i-chat"/></svg></span><span><b>ИИ-помощник</b><small>на сайте и в мессенджерах</small></span></div>
+        <div class="chat-body">
+          <div class="m in" style="--d:.1s"><p>Здравствуйте! Сколько стоит и можно записаться на субботу?</p><time>23:47</time></div>
+          <div class="m out stack" style="--d:.7s; --t:1.4s">
+            <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="say"><p>Здравствуйте! Стоимость <span class="slot-chip">по вашему прайсу</span>. В субботу есть <span class="slot-chip">время из расписания</span>. Оставить заявку?</p><time>23:47</time></div>
+          </div>
+          <div class="m in voice" style="--d:2.8s"><span class="play-ic"><svg class="i"><use href="#i-play"/></svg></span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="vl">голосовое</span><time>23:48</time></div>
+          <div class="m out stack" style="--d:3.5s; --t:4.2s">
+            <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="say"><p>Понял голосовое: суббота, вечер. Собрал заявку, администратор подтвердит запись здесь же.</p><time>23:48</time></div>
+          </div>
+          <div class="m sys" style="--d:5.2s"><svg class="i" aria-hidden="true"><use href="#i-forward"/></svg>Оплату передал менеджеру</div>
+        </div>
+        <figcaption>Пример переписки. Цены и время помощник берёт только из ваших данных и ничего не придумывает.</figcaption>
+      </figure>
+
+      <div class="pom-info rv">
+        <h3>Что он делает</h3>
+        <ul class="ticks">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Отвечает на вопросы о ценах, сроках и условиях, в том числе вечером и в выходные</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Считает предварительную стоимость и собирает заявку</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Понимает голосовые сообщения</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Передаёт менеджеру договор, оплату, жалобу или просьбу позвать человека</span></li>
+        </ul>
+        <h3 class="mt">Где работает</h3>
+        <ul class="chan">
+          <li><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>На вашем сайте</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>В Telegram</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-car"/></svg>Авито, Авто.ру, Дром</li>
+        </ul>
+        <p class="note">Для площадок нужен доступ к их API из вашего кабинета. Есть демо помощника для компании, которая привозит машины из Японии: подбирает машину по бюджету и считает предварительную цену. Ссылку пришлю в Telegram.</p>
+        <a class="btn line" href="https://t.me/axtoya"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Попросить демо</a>
+      </div>
+    </div>
+
+    <!-- Запись прямо в Telegram: настоящий снимок демо-бота -->
+    <div class="tgz rv">
+      <div class="tgz-shot">
+        <img src="img/bot-chat-640.webp" srcset="img/bot-chat-640.webp 640w, img/bot-chat-1000.webp 1000w" sizes="(min-width: 960px) 480px, calc(100vw - 64px)" width="1000" height="904" loading="lazy" decoding="async" alt="Демо-бот записи в Telegram: выбор услуги в чате, подтверждение записи, заявка владельцу и напоминание клиенту">
+      </div>
+      <div class="tgz-text">
+        <div class="tags"><span class="tag">Демо</span><span class="kind">бот записи @tbotfbot</span></div>
+        <h3>Запись прямо в Telegram</h3>
+        <p>Клиент выбирает услугу и время в чате или в мини-приложении. Вам приходит заявка, клиенту напоминание за сутки и за час, а на частые вопросы бот отвечает сам.</p>
+        <p class="note">Демо на примере вымышленной студии: заявки никуда не уходят, бот сам показывает, что увидит владелец.</p>
+        <a class="go" href="https://t.me/tbotfbot" target="_blank" rel="noopener">Открыть демо-бота<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <p class="more">Ещё делаю Telegram-ботов под задачу: заявки с сайта, абонементы, продажа материалов, отчёты. <a href="raboty/#boty">Примеры ботов</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
