@@ -60,7 +60,8 @@
       if (pokazat(hesh, false)) return true;
       var rabota = document.getElementById(hesh);
       var panel = rabota && rabota.closest('.panel');
-      if (!panel) return pokazat(paneli[0].id, false);
+      // работы, которых на странице больше нет (старые ссылки #k-...), ведут в раздел примеров
+      if (!panel) return pokazat(/^k-/.test(hesh) ? 'koncepty' : paneli[0].id, false);
       pokazat(panel.id, false);
       // в строке, которая листается вбок, сдвигаем её, а не всю страницу
       var stroka = rabota.closest('.cards');
@@ -126,6 +127,72 @@
     okno.addEventListener('close', function () { bolshaya.removeAttribute('src'); });
   }
 
+  // «Сайты» на главной: нажали своё дело, лента подъезжает к нужной работе; листают ленту, отмечается своё дело
+  var lenta = document.getElementById('lenta');
+  if (lenta) {
+    var plitki = document.querySelectorAll('.nishi a');
+    var karty = lenta.querySelectorAll('.rab[id]');
+    var vbok = function () { return lenta.scrollWidth > lenta.clientWidth + 1; };
+    var otmetit = function (nisha) {
+      for (var n = 0; n < plitki.length; n++) {
+        if (plitki[n].getAttribute('data-nisha') === nisha) plitki[n].setAttribute('aria-current', 'true');
+        else plitki[n].removeAttribute('aria-current');
+      }
+    };
+    var zagruzit = function () {
+      var im = lenta.querySelectorAll('img[loading="lazy"]');
+      for (var n = 0; n < im.length; n++) im[n].loading = 'eager';
+    };
+    var kRabote = function (id, plavno) {
+      var karta = document.getElementById(id);
+      if (!karta || !lenta.contains(karta)) return false;
+      zagruzit();
+      if (vbok()) {
+        var otstup = parseFloat(getComputedStyle(lenta).paddingLeft) || 0;
+        lenta.scrollLeft += karta.getBoundingClientRect().left - lenta.getBoundingClientRect().left - otstup;
+      }
+      (vbok() ? lenta : karta).scrollIntoView({ block: 'start', behavior: plavno && !tiho ? 'smooth' : 'auto' });
+      otmetit(karta.getAttribute('data-nisha'));
+      return true;
+    };
+    // адрес запоминает работу: вернулись с примера кнопкой «Назад», лента стоит там же
+    var zapomnit = function (id) { try { history.replaceState(null, '', '#' + id); } catch (e) {} };
+    for (var pl = 0; pl < plitki.length; pl++) {
+      plitki[pl].addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = this.getAttribute('href').slice(1);
+        zapomnit(id);
+        kRabote(id, true);
+      });
+    }
+    lenta.addEventListener('click', function (e) {
+      var ssylka = e.target.closest && e.target.closest('a');
+      var karta = ssylka && ssylka.closest('.rab[id]');
+      if (karta) zapomnit(karta.id);
+    });
+    var zhdu = 0;
+    lenta.addEventListener('scroll', function () {
+      clearTimeout(zhdu);
+      zhdu = setTimeout(function () {
+        if (!vbok()) return;
+        var kraj = lenta.getBoundingClientRect().left, blizhe = null, min = 1e9;
+        for (var n = 0; n < karty.length; n++) {
+          var d = Math.abs(karty[n].getBoundingClientRect().left - kraj - 16);
+          if (d < min) { min = d; blizhe = karty[n]; }
+        }
+        if (blizhe) otmetit(blizhe.getAttribute('data-nisha'));
+      }, 120);
+    }, { passive: true });
+    // кадры ленты догружаем, когда раздел близко: иначе при касании плитки видна пустая рамка
+    if ('IntersectionObserver' in window) {
+      var ioLenta = new IntersectionObserver(function (z) {
+        if (z[0].isIntersecting) { zagruzit(); ioLenta.disconnect(); }
+      }, { rootMargin: '600px 0px' });
+      ioLenta.observe(document.querySelector('.nishi'));
+    }
+    if (/^#r-/.test(location.hash)) window.addEventListener('load', function () { kRabote(location.hash.slice(1), false); });
+  }
+
   if (!dvizhenie) return;
   doc.classList.add('js');
 
@@ -162,7 +229,7 @@
   var chat = document.getElementById('chat');
   if (chat) {
     var ioChat = new IntersectionObserver(function (z) {
-      if (z[0].isIntersecting) { chat.classList.add('play'); ioChat.disconnect(); }
+      if (z[0].isIntersecting) { chat.classList.add('idet'); ioChat.disconnect(); }
     }, { threshold: 0.35 });
     ioChat.observe(chat);
   }
@@ -181,7 +248,7 @@
   setTimeout(function () {
     if (!otkliknulsya) {
       doc.classList.remove('js');
-      if (chat) chat.classList.add('play');
+      if (chat) chat.classList.add('idet');
     }
   }, 2000);
 })();

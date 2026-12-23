@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://maltode.github.io/portfolio/">
 <meta property="og:title" content="Malto · Егор: сайты с записью, ИИ-помощники и боты для бизнеса">
 <meta property="og:description" content="Сайты с онлайн-записью, ИИ-помощник для сайта, мессенджеров и Авито, Telegram-боты. Сайт от 10 000 ₽, черновик бесплатно, оплата за готовое.">
-<meta property="og:image" content="https://maltode.github.io/portfolio/og.jpg">
+<meta property="og:image" content="https://maltode.github.io/portfolio/og.jpg?v=2312">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/piazzolla-i-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2312">
 
 <!-- Разметка для поиска и нейросетей: только то, что написано на странице -->
 <script type="application/ld+json">
@@ -88,6 +88,7 @@
       <a href="#pomoshnik">Помощник</a>
       <a href="#sajty">Сайты</a>
       <a href="#montazh">Монтаж</a>
+      <a href="karuseli/">Карусели</a>
       <a href="#ceny">Цены</a>
       <a href="#kontakty">Контакты</a>
       <a class="nav-out" href="raboty/">Работы<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
@@ -109,7 +110,7 @@
         </ul>
         <div class="acts">
           <a class="btn" href="https://t.me/axtoya"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
-          <a class="go" href="raboty/">Смотреть все работы<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
+          <a class="go" href="#sajty">Сайты для вашего дела<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
         </div>
       </div>
 
@@ -206,49 +207,149 @@
 <section class="sec" id="sajty">
   <div class="wrap">
     <p class="sh"><span class="n">02</span>Сайты</p>
-    <h2>Сайты с записью <em>для студий и салонов</em></h2>
-    <p class="lead">Клиент сам выбирает услугу и удобное время, заявка сразу приходит вам в Telegram. Два сайта, которые уже работают у клиентов:</p>
+    <h2>Найдите сайт <em>для своего дела</em></h2>
+    <p class="lead">Первые два уже работают у клиентов. Остальные семь я собрал как примеры: откройте и подвигайте пальцем.</p>
 
-    <div class="clients">
-      <a class="client rv" href="https://olymppole.ru/" target="_blank" rel="noopener">
-        <span class="win">
-          <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">olymppole.ru</span></span>
-          <img src="img/olymp-pole-1-800.webp" srcset="img/olymp-pole-1-800.webp 800w, img/olymp-pole-1-1400.webp 1400w" sizes="(min-width: 960px) 580px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Главный экран сайта студии пилона Olymp Pole: заголовок «Студия пилона на Боровой», кнопка записи и фото зала">
-        </span>
-        <span class="client-info">
-          <span class="tags"><span class="tag hl">Оплаченный заказ</span><span class="kind">студия пилона, Санкт-Петербург</span></span>
-          <span class="h3">Olymp Pole</span>
-          <span class="txt">Расписание по уровням со свободными местами, запись без звонка, напоминания в Telegram и кабинет владелицы для записей и абонементов.</span>
-          <span class="go">Открыть olymppole.ru<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></span>
-        </span>
-      </a>
-      <a class="client rv" href="https://ravnovesie-center.ru/" target="_blank" rel="noopener">
-        <span class="win">
-          <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">ravnovesie-center.ru</span></span>
-          <img src="img/ravnovesie-1-800.webp" srcset="img/ravnovesie-1-800.webp 800w, img/ravnovesie-1-1400.webp 1400w" sizes="(min-width: 960px) 580px, calc(100vw - 32px)" width="1400" height="875" loading="lazy" decoding="async" alt="Главный экран сайта центра «Равновесие»: кнопка записи на консультацию, часы работы и адрес">
-        </span>
-        <span class="client-info">
-          <span class="tags"><span class="tag hl">Сайт клиента</span><span class="kind">психолог и логопед, Московская область</span></span>
-          <span class="h3">Центр «Равновесие»</span>
-          <span class="txt">Запись на приём по шагам: человек выбирает услугу и время, а заявка сразу приходит владельцу в Telegram.</span>
-          <span class="go">Открыть ravnovesie-center.ru<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></span>
-        </span>
-      </a>
-    </div>
+    <!-- Выбор по нише: касание подводит ленту к нужной работе. Без скрипта это обычные ссылки на карточки -->
+    <p class="vybor">Нажмите на своё дело</p>
+    <nav class="nishi" aria-label="Сайты по нишам">
+      <a href="#r-olymp" data-nisha="olymp"><img src="img/nisha-tancy.webp" width="264" height="198" loading="lazy" decoding="async" alt=""><span>Танцы</span></a>
+      <a href="#r-sport" data-nisha="sport"><img src="img/nisha-sport.webp" width="264" height="198" loading="lazy" decoding="async" alt=""><span>Спорт</span></a>
+      <a href="#r-banya" data-nisha="banya"><img src="img/nisha-banya.webp" width="264" height="198" loading="lazy" decoding="async" alt=""><span>Баня</span></a>
+      <a href="#r-byuti" data-nisha="byuti"><img src="img/nisha-byuti.webp" width="264" height="198" loading="lazy" decoding="async" alt=""><span>Красота</span></a>
+      <a href="#r-det" data-nisha="det"><img src="img/nisha-auto.webp" width="264" height="198" loading="lazy" decoding="async" alt=""><span>Авто</span></a>
+      <a href="#r-tatu" data-nisha="tatu"><img src="img/nisha-tatu.webp" width="264" height="198" loading="lazy" decoding="async" alt=""><span>Тату</span></a>
+      <a href="#r-mebel" data-nisha="mebel"><img src="img/nisha-mebel.webp" width="264" height="198" loading="lazy" decoding="async" alt=""><span>Мебель</span></a>
+      <a href="#r-ravn" data-nisha="ravn"><img src="img/nisha-psih.webp" width="264" height="198" loading="lazy" decoding="async" alt=""><span>Психолог</span></a>
+    </nav>
 
-    <div class="konc-head">
-      <h3>Концепты для разных ниш</h3>
-      <p class="note">Эти бизнесы сайт не заказывали: я собрал страницы по открытым данным, чтобы показать, как сайт может работать в разных нишах.</p>
+    <p class="hint lh"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg>Или листайте вбок, здесь 9 сайтов</p>
+    <div class="lenta" id="lenta">
+      <article class="rab kl" id="r-olymp" data-nisha="olymp">
+        <a class="kadr" href="https://olymppole.ru/" target="_blank" rel="noopener" aria-label="Открыть сайт Olymp Pole"><img src="img/rab-olymp-576.webp" srcset="img/rab-olymp-576.webp 576w, img/rab-olymp-780.webp 780w" sizes="(min-width: 1100px) 260px, (min-width: 420px) 320px, 76vw" width="780" height="1300" loading="lazy" decoding="async" alt="Сайт студии пилона Olymp Pole на телефоне: дни недели, занятия, «Свободно 5 мест из 6» и кнопки «Записаться»"></a>
+        <div class="rab-info">
+          <p><span class="tag hl">Оплаченный заказ</span></p>
+          <h3>Olymp Pole</h3>
+          <p class="kind">студия пилона, Санкт-Петербург</p>
+          <p class="txt">Ученица видит, где есть места, и записывается без звонка. Записи и абонементы у владелицы в одном кабинете.</p>
+          <div class="rab-go">
+            <a class="btn sm line" href="https://olymppole.ru/" target="_blank" rel="noopener" aria-label="Открыть сайт Olymp Pole">Открыть<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn sm" href="https://t.me/axtoya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B0%D0%BA%20Olymp%20Pole.%20%D0%92%D0%BE%D1%82%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%81%3A%20">Хочу такой</a>
+          </div>
+        </div>
+      </article>
+      <article class="rab kl" id="r-ravn" data-nisha="ravn">
+        <a class="kadr" href="https://ravnovesie-center.ru/" target="_blank" rel="noopener" aria-label="Открыть сайт Центр «Равновесие»"><img src="img/rab-ravn-576.webp" srcset="img/rab-ravn-576.webp 576w, img/rab-ravn-780.webp 780w" sizes="(min-width: 1100px) 260px, (min-width: 420px) 320px, 76vw" width="780" height="1300" loading="lazy" decoding="async" alt="Сайт центра «Равновесие» на телефоне: психолог, 20 лет опыта, кнопка «Записаться на консультацию» и рейтинг"></a>
+        <div class="rab-info">
+          <p><span class="tag hl">Сайт клиента</span></p>
+          <h3>Центр «Равновесие»</h3>
+          <p class="kind">психолог и логопед, Московская область</p>
+          <p class="txt">Человек по шагам выбирает услугу и время. Заявка сразу приходит владельцу, остаётся подтвердить.</p>
+          <div class="rab-go">
+            <a class="btn sm line" href="https://ravnovesie-center.ru/" target="_blank" rel="noopener" aria-label="Открыть сайт Центр «Равновесие»">Открыть<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn sm" href="https://t.me/axtoya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B0%D0%BA%20%C2%AB%D0%A0%D0%B0%D0%B2%D0%BD%D0%BE%D0%B2%D0%B5%D1%81%D0%B8%D0%B5%C2%BB.%20%D0%92%D0%BE%D1%82%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%81%3A%20">Хочу такой</a>
+          </div>
+        </div>
+      </article>
+      <article class="rab" id="r-banya" data-nisha="banya">
+        <a class="kadr" href="https://maltode.github.io/chernovik/demo-banya-2/" target="_blank" rel="noopener" aria-label="Открыть сайт «Третий пар»"><img src="img/rab-banya-576.webp" srcset="img/rab-banya-576.webp 576w, img/rab-banya-780.webp 780w" sizes="(min-width: 1100px) 260px, (min-width: 420px) 320px, 76vw" width="780" height="1300" loading="lazy" decoding="async" alt="Пример сайта бани на телефоне: изба в разрезе, четверо гостей в шапках на верхней полке, 85 градусов, 18:11"></a>
+        <div class="rab-info">
+          <p><span class="tag">Пример, не заказ клиента</span></p>
+          <h3>Баня в аренду</h3>
+          <p class="kind">«Третий пар»</p>
+          <p class="txt">Гость сам выбирает время и число гостей, видит цену и свои два часа по минутам. Вам приходит готовая бронь.</p>
+          <div class="rab-go">
+            <a class="btn sm line" href="https://maltode.github.io/chernovik/demo-banya-2/" target="_blank" rel="noopener" aria-label="Открыть сайт «Третий пар»">Открыть<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn sm" href="https://t.me/axtoya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B0%D0%BA%20%C2%AB%D0%A2%D1%80%D0%B5%D1%82%D0%B8%D0%B9%20%D0%BF%D0%B0%D1%80%C2%BB.%20%D0%92%D0%BE%D1%82%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%81%3A%20">Хочу такой</a>
+          </div>
+        </div>
+      </article>
+      <article class="rab" id="r-dom" data-nisha="banya">
+        <a class="kadr" href="https://maltode.github.io/chernovik/demo-banya-dom/" target="_blank" rel="noopener" aria-label="Открыть сайт «Тёплый груз»"><img src="img/rab-dom-576.webp" srcset="img/rab-dom-576.webp 576w, img/rab-dom-780.webp 780w" sizes="(min-width: 1100px) 260px, (min-width: 420px) 320px, 76vw" width="780" height="1300" loading="lazy" decoding="async" alt="Пример сайта бань на заказ: баня 5,5 метра на снегу, выбор формы и длины, цена 495 000 рублей"></a>
+        <div class="rab-info">
+          <p><span class="tag">Пример, не заказ клиента</span></p>
+          <h3>Бани на заказ</h3>
+          <p class="kind">«Тёплый груз»</p>
+          <p class="txt">Покупатель сам собирает баню и сразу видит цену. Вам приходят размеры, комплектация и сумма.</p>
+          <div class="rab-go">
+            <a class="btn sm line" href="https://maltode.github.io/chernovik/demo-banya-dom/" target="_blank" rel="noopener" aria-label="Открыть сайт «Тёплый груз»">Открыть<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn sm" href="https://t.me/axtoya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B0%D0%BA%20%C2%AB%D0%A2%D1%91%D0%BF%D0%BB%D1%8B%D0%B9%20%D0%B3%D1%80%D1%83%D0%B7%C2%BB.%20%D0%92%D0%BE%D1%82%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%81%3A%20">Хочу такой</a>
+          </div>
+        </div>
+      </article>
+      <article class="rab" id="r-sport" data-nisha="sport">
+        <a class="kadr" href="https://maltode.github.io/chernovik/demo-sport-3/" target="_blank" rel="noopener" aria-label="Открыть сайт «Хадзимэ»"><img src="img/rab-sport-576.webp" srcset="img/rab-sport-576.webp 576w, img/rab-sport-780.webp 780w" sizes="(min-width: 1100px) 260px, (min-width: 420px) 320px, 76vw" width="780" height="1300" loading="lazy" decoding="async" alt="Пример сайта клуба дзюдо на телефоне: «Сколько лет ребёнку?», цифра 8 с жёлтым поясом и ползунок возраста"></a>
+        <div class="rab-info">
+          <p><span class="tag">Пример, не заказ клиента</span></p>
+          <h3>Детская секция</h3>
+          <p class="kind">«Хадзимэ»</p>
+          <p class="txt">Родитель ставит возраст и сразу видит группу, дни, тренера и цену. Вам приходит запись на пробное.</p>
+          <div class="rab-go">
+            <a class="btn sm line" href="https://maltode.github.io/chernovik/demo-sport-3/" target="_blank" rel="noopener" aria-label="Открыть сайт «Хадзимэ»">Открыть<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn sm" href="https://t.me/axtoya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B0%D0%BA%20%C2%AB%D0%A5%D0%B0%D0%B4%D0%B7%D0%B8%D0%BC%D1%8D%C2%BB.%20%D0%92%D0%BE%D1%82%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%81%3A%20">Хочу такой</a>
+          </div>
+        </div>
+      </article>
+      <article class="rab" id="r-byuti" data-nisha="byuti">
+        <a class="kadr" href="https://maltode.github.io/chernovik/demo-byuti/" target="_blank" rel="noopener" aria-label="Открыть сайт «Изгиб»"><img src="img/rab-byuti-576.webp" srcset="img/rab-byuti-576.webp 576w, img/rab-byuti-780.webp 780w" sizes="(min-width: 1100px) 260px, (min-width: 420px) 320px, 76vw" width="780" height="1300" loading="lazy" decoding="async" alt="Пример сайта студии ресниц на телефоне: крупный глаз, длина 13 мм выбирается пальцем, цена 2 700 рублей"></a>
+        <div class="rab-info">
+          <p><span class="tag">Пример, не заказ клиента</span></p>
+          <h3>Студия ресниц</h3>
+          <p class="kind">«Изгиб»</p>
+          <p class="txt">Клиентка примеряет длину и изгиб, видит цену и свободное время. В заявке уже длины, густота и мастер.</p>
+          <div class="rab-go">
+            <a class="btn sm line" href="https://maltode.github.io/chernovik/demo-byuti/" target="_blank" rel="noopener" aria-label="Открыть сайт «Изгиб»">Открыть<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn sm" href="https://t.me/axtoya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B0%D0%BA%20%C2%AB%D0%98%D0%B7%D0%B3%D0%B8%D0%B1%C2%BB.%20%D0%92%D0%BE%D1%82%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%81%3A%20">Хочу такой</a>
+          </div>
+        </div>
+      </article>
+      <article class="rab" id="r-det" data-nisha="det">
+        <a class="kadr" href="https://maltode.github.io/chernovik/demo-detejling/" target="_blank" rel="noopener" aria-label="Открыть сайт «Под лампой»"><img src="img/rab-det-576.webp" srcset="img/rab-det-576.webp 576w, img/rab-det-780.webp 780w" sizes="(min-width: 1100px) 260px, (min-width: 420px) 320px, 76vw" width="780" height="1300" loading="lazy" decoding="async" alt="Пример сайта детейлинга на телефоне: вишнёвый капот под лампой, видны мелкие царапины"></a>
+        <div class="rab-info">
+          <p><span class="tag">Пример, не заказ клиента</span></p>
+          <h3>Детейлинг</h3>
+          <p class="kind">«Под лампой»</p>
+          <p class="txt">Человек видит царапины под лампой, полирует капот пальцем и сам считает цену. Вам приходят услуги и день записи.</p>
+          <div class="rab-go">
+            <a class="btn sm line" href="https://maltode.github.io/chernovik/demo-detejling/" target="_blank" rel="noopener" aria-label="Открыть сайт «Под лампой»">Открыть<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn sm" href="https://t.me/axtoya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B0%D0%BA%20%C2%AB%D0%9F%D0%BE%D0%B4%20%D0%BB%D0%B0%D0%BC%D0%BF%D0%BE%D0%B9%C2%BB.%20%D0%92%D0%BE%D1%82%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%81%3A%20">Хочу такой</a>
+          </div>
+        </div>
+      </article>
+      <article class="rab" id="r-tatu" data-nisha="tatu">
+        <a class="kadr" href="https://maltode.github.io/chernovik/demo-tatu/" target="_blank" rel="noopener" aria-label="Открыть сайт «Зелёное мыло»"><img src="img/rab-tatu-576.webp" srcset="img/rab-tatu-576.webp 576w, img/rab-tatu-780.webp 780w" sizes="(min-width: 1100px) 260px, (min-width: 420px) 320px, 76vw" width="780" height="1300" loading="lazy" decoding="async" alt="Пример сайта тату-студии на телефоне: змея примерена на предплечье, размер 11 см, цена 8 750 рублей"></a>
+        <div class="rab-info">
+          <p><span class="tag">Пример, не заказ клиента</span></p>
+          <h3>Тату-студия</h3>
+          <p class="kind">«Зелёное мыло»</p>
+          <p class="txt">Эскиз примеряют на руке: видно размер, цену и сколько это часов. Вам приходит снимок примерки, место и размер.</p>
+          <div class="rab-go">
+            <a class="btn sm line" href="https://maltode.github.io/chernovik/demo-tatu/" target="_blank" rel="noopener" aria-label="Открыть сайт «Зелёное мыло»">Открыть<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn sm" href="https://t.me/axtoya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B0%D0%BA%20%C2%AB%D0%97%D0%B5%D0%BB%D1%91%D0%BD%D0%BE%D0%B5%20%D0%BC%D1%8B%D0%BB%D0%BE%C2%BB.%20%D0%92%D0%BE%D1%82%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%81%3A%20">Хочу такой</a>
+          </div>
+        </div>
+      </article>
+      <article class="rab" id="r-mebel" data-nisha="mebel">
+        <a class="kadr" href="https://maltode.github.io/chernovik/demo-mebel/" target="_blank" rel="noopener" aria-label="Открыть сайт «Вровень»"><img src="img/rab-mebel-576.webp" srcset="img/rab-mebel-576.webp 576w, img/rab-mebel-780.webp 780w" sizes="(min-width: 1100px) 260px, (min-width: 420px) 320px, 76vw" width="780" height="1300" loading="lazy" decoding="async" alt="Пример сайта мебели на заказ на телефоне: шкаф 353 см с открытыми дверцами, рулетка и цена 110 500 рублей"></a>
+        <div class="rab-info">
+          <p><span class="tag">Пример, не заказ клиента</span></p>
+          <h3>Мебель на заказ</h3>
+          <p class="kind">«Вровень»</p>
+          <p class="txt">Человек тянет рулетку под свою стену и видит цену и срок. Мастеру приходят размеры, цвет и начинка.</p>
+          <div class="rab-go">
+            <a class="btn sm line" href="https://maltode.github.io/chernovik/demo-mebel/" target="_blank" rel="noopener" aria-label="Открыть сайт «Вровень»">Открыть<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn sm" href="https://t.me/axtoya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BA%D0%B0%D0%BA%20%C2%AB%D0%92%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C%C2%BB.%20%D0%92%D0%BE%D1%82%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%81%3A%20">Хочу такой</a>
+          </div>
+        </div>
+      </article>
+      <article class="rab ask-card">
+        <h3>Вашего дела здесь нет?</h3>
+        <p>Пришлите ссылку на соцсети или карточку в картах. Скажу, что пригодится на вашем сайте, и назову цену.</p>
+        <a class="btn" href="https://t.me/axtoya"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Написать</a>
+      </article>
     </div>
-    <ul class="konc rv">
-      <li><a href="raboty/#k-dorama"><img src="img/dorama-1-800.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта «Дорама»"><span class="kn">Дорама</span><span class="kw">паназиатская кухня</span></a></li>
-      <li><a href="raboty/#k-nevskaya"><img src="img/nevskaya-1-800.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта Nevskaya"><span class="kn">Nevskaya</span><span class="kw">торты на заказ</span></a></li>
-      <li><a href="raboty/#k-flash"><img src="img/flash-1-800.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта фотостудии FLASH"><span class="kn">FLASH</span><span class="kw">фотостудия</span></a></li>
-      <li><a href="raboty/#k-kalashnikov"><img src="img/kalashnikov-tattoo-1-800.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта Kalashnikov Tattoo"><span class="kn">Kalashnikov Tattoo</span><span class="kw">тату-студия</span></a></li>
-      <li><a href="raboty/#k-triada"><img src="img/triada-detailing-1-800.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта TRIADA DETAILING"><span class="kn">TRIADA</span><span class="kw">детейлинг</span></a></li>
-      <li><a href="raboty/#k-rafi"><img src="img/rafi-1-800.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Концепт сайта барбершопа Rafi"><span class="kn">Rafi</span><span class="kw">барбершоп</span></a></li>
-    </ul>
-    <a class="btn line wide" href="raboty/">Смотреть все работы<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
+    <p class="note">Студии в примерах вымышлены, цены там для показа, заявки никуда не уходят. На вашем сайте заявки приходят вам. Сколько стоит сайт с примеркой или расчётом, назову до начала работы.</p>
+    <a class="btn line wide" href="raboty/">Все работы и боты<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
   </div>
 </section>
 
@@ -260,42 +361,47 @@
     <div class="mont-text">
       <h2>Ещё монтирую <em>Reels, Shorts</em> и видео для YouTube</h2>
       <p class="lead">Субтитры, графика, звук. Нажмите на обложку, ролик запустится здесь же.</p>
-      <a class="go" href="https://maltode.github.io/montazh/" target="_blank" rel="noopener">Все работы по монтажу<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+      <div class="mont-go">
+        <a class="btn line" href="https://maltode.github.io/montazh/rilsy/">Рилсы на весь экран<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
+        <a class="btn line" href="https://maltode.github.io/montazh/mesyac/">Пример месяца контента<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
+        <a class="btn line" href="karuseli/">Карусели и сторис<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
+        <a class="go" href="https://maltode.github.io/montazh/">Весь монтаж<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </div>
     </div>
     <div class="reels">
       <article class="reel rv">
         <div class="vframe">
-          <a href="https://maltode.github.io/montazh/media/showreel-montazh.mp4" data-rolik>
-            <img src="https://maltode.github.io/montazh/media/showreel-montazh.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Обложка шоурила: золотые надписи «Монтаж» и «Моушн» на тёмном фоне">
-            <span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
-            <span class="dur">0:34</span>
-          </a>
-        </div>
-        <h3>Шоурил</h3>
-      </article>
-      <article class="reel rv">
-        <div class="vframe">
-          <a href="https://maltode.github.io/montazh/media/reels-ekspert.mp4" data-rolik>
-            <img src="https://maltode.github.io/montazh/media/reels-ekspert.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Обложка ролика: спикер в серой футболке, за его головой крупные слова">
+          <a href="https://maltode.github.io/montazh/rilsy/media/ekspert.mp4" data-rolik>
+            <img src="https://maltode.github.io/montazh/rilsy/media/ekspert-432.webp" width="432" height="768" loading="lazy" decoding="async" alt="Обложка ролика: бухгалтер у микрофона, вокруг неё красная цепь">
             <span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
             <span class="dur">0:27</span>
           </a>
         </div>
-        <h3>Reels эксперта</h3>
+        <h3>Эксперт</h3>
       </article>
       <article class="reel rv">
         <div class="vframe">
-          <a href="https://maltode.github.io/montazh/media/otdelka-tv-zona.mp4" data-rolik>
-            <img src="https://maltode.github.io/montazh/media/otdelka-tv-zona.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Обложка ролика: эксперт в кресле на фоне ТВ-зоны с подсветкой">
+          <a href="https://maltode.github.io/montazh/rilsy/media/grafika.mp4" data-rolik>
+            <img src="https://maltode.github.io/montazh/rilsy/media/grafika-432.webp" width="432" height="768" loading="lazy" decoding="async" alt="Обложка ролика: синяя капля на кране, надпись «11 тонн по одной капле»">
             <span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
-            <span class="dur">0:36</span>
+            <span class="dur">0:27</span>
           </a>
         </div>
-        <h3>Reels о ремонте</h3>
+        <h3>Графика</h3>
+      </article>
+      <article class="reel rv">
+        <div class="vframe">
+          <a href="https://maltode.github.io/montazh/rilsy/media/mesto.mp4" data-rolik>
+            <img src="https://maltode.github.io/montazh/rilsy/media/mesto-432.webp" width="432" height="768" loading="lazy" decoding="async" alt="Обложка ролика: круассаны и клубника, надпись «Что на завтрак?»">
+            <span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+            <span class="dur">0:20</span>
+          </a>
+        </div>
+        <h3>Пекарня</h3>
       </article>
     </div>
     </div>
-    <p class="note mont-note">Исходник второго ролика: <a href="https://www.youtube.com/watch?v=e3CdQzj_lZk" target="_blank" rel="noopener">«Как сделать видео лучше»</a>, Самсонофф, <a href="https://creativecommons.org/licenses/by/4.0/deed.ru" target="_blank" rel="noopener">CC BY</a>. Монтаж, графика и звук мои.</p>
+    <p class="note mont-note">Это пробные работы. Исходники: <a href="https://www.youtube.com/watch?v=PtFJH270nhI" target="_blank" rel="noopener">Евгения Мемрук</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.ru" target="_blank" rel="noopener">CC BY</a>; <a href="https://www.pexels.com/@roman-odintsov/" target="_blank" rel="noopener">Roman Odintsov</a>, Pexels. Капля сделана с нуля. Монтаж, графика и звук мои.</p>
   </div>
 </section>
 
@@ -379,6 +485,6 @@
   <a class="go" href="raboty/">Все работы<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
 </footer>
 
-<script src="app.js" defer></script>
+<script src="app.js?v=2312" defer></script>
 </body>
 </html>
