@@ -449,6 +449,7 @@ h2.big { font-size: var(--fs-xl); line-height: 1.02; letter-spacing: -.03em; max
   #koncepty .ask-card { grid-column: span 2; }
   .nishi { gap: var(--s2); }
   .lenta { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); margin: var(--s5) 0 0; padding: 0; overflow: visible; }
+  .lenta .ask-card { grid-column: span 3; }
   .rab { transition: border-color .3s ease-out; }
   .rab:hover, .rab:target { border-color: var(--accent); }
   .rab.kl { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s1); }
