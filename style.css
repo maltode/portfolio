@@ -245,6 +245,8 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
 .rab-go .btn { flex: 1 1 auto; font-size: 16px; }
 .rab-go .i { width: 16px; height: 16px; }
 .rab.ask-card { justify-content: center; padding: var(--s3); }
+/* ссылка на страницы на заказ под плитками */
+.k-str { margin-top: var(--s2); }
 .rab.ask-card h3 { margin-top: 0; font-size: var(--fs-l); }
 .btn.wide { margin-top: var(--s5); }
 
@@ -262,6 +264,15 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; 
 .dur { position: absolute; right: var(--s1); bottom: var(--s1); font-size: var(--fs-s); line-height: 1.4; color: var(--text); background: var(--scrim); border-radius: var(--r-s); padding: 0 var(--s1); }
 .reel h3 { margin-top: var(--s1); font-size: var(--fs-s); line-height: 1.35; }
 .mont-note { margin-top: var(--s3); }
+/* 3D-ролик: кадр 4:5, снизу пауза и звук */
+.r3d { margin-top: var(--s6); }
+.vframe.v45 { aspect-ratio: 4 / 5; border: 0; }
+.vframe.v45 video { object-fit: cover; cursor: pointer; }
+.r3d .btn { margin-top: var(--s3); }
+.kn3d { position: absolute; bottom: var(--s1); display: inline-flex; align-items: center; justify-content: center; gap: var(--s1); min-width: 48px; min-height: 48px; padding: 0 var(--s2); border: 0; border-radius: var(--pill); background: var(--scrim); color: var(--text); font: 600 var(--fs-s)/1.2 var(--sans); cursor: pointer; }
+.kn3d .i { width: 20px; height: 20px; }
+.kn-p { left: var(--s1); padding: 0; }
+.kn-z { right: var(--s1); }
 
 /* ---------- 04. Цены ---------- */
 .pgrid { display: grid; gap: var(--s3); margin-top: var(--s5); }
@@ -449,7 +460,8 @@ h2.big { font-size: var(--fs-xl); line-height: 1.02; letter-spacing: -.03em; max
   #koncepty .ask-card { grid-column: span 2; }
   .nishi { gap: var(--s2); }
   .lenta { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); margin: var(--s5) 0 0; padding: 0; overflow: visible; }
-  .lenta .ask-card { grid-column: span 3; }
+  .lenta .ask-card h3 { font-size: 26px; }
+  .lenta .ask-card .btn { padding: 0 var(--s3); }
   .rab { transition: border-color .3s ease-out; }
   .rab:hover, .rab:target { border-color: var(--accent); }
   .rab.kl { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s1); }
@@ -466,6 +478,8 @@ h2.big { font-size: var(--fs-xl); line-height: 1.02; letter-spacing: -.03em; max
   .nav { grid-column: 2; grid-row: 1; justify-content: center; flex-wrap: nowrap; gap: 0; }
   .nav a { border-color: transparent; }
   .nav .nav-out { border-color: var(--line-2); margin-left: var(--s1); }
+  /* в меню добавились «Страницы»: подпись у логотипа короче, чтобы строка не налезала на кнопку */
+  .logo .pc { display: none; }
   .nav [aria-current="page"] { border-color: var(--accent); }
 }
 

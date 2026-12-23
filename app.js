@@ -127,31 +127,97 @@
     okno.addEventListener('close', function () { bolshaya.removeAttribute('src'); });
   }
 
+  // 3D-ролик: файл грузится, только когда до него долистали; играет без звука по кругу, ушли с экрана, встаёт на паузу
+  var krug = document.querySelector('a[data-krug]');
+  if (krug) {
+    var ramka3d = krug.parentNode, oblozhka = krug.querySelector('img'), r3d = null, samPauza = false;
+    var svyaz = navigator.connection || {};
+    var knopka3d = function (klass) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = klass;
+      ramka3d.appendChild(b);
+      return b;
+    };
+    var znachok = function (b, id, slovo, podpis) {
+      b.innerHTML = '<svg class="i" aria-hidden="true"><use href="#' + id + '"/></svg>' + slovo;
+      b.setAttribute('aria-label', podpis);
+    };
+    var igrat = function () {
+      var p = r3d.play();
+      // браузер не дал запустить сам (экономия заряда): остаётся обложка и кнопка
+      if (p && p.catch) p.catch(function () {});
+    };
+    var zapustit3d = function () {
+      if (r3d) return;
+      r3d = document.createElement('video');
+      r3d.muted = r3d.defaultMuted = r3d.loop = r3d.playsInline = true;
+      r3d.setAttribute('muted', '');
+      r3d.setAttribute('playsinline', '');
+      r3d.setAttribute('aria-label', oblozhka.alt);
+      r3d.poster = oblozhka.currentSrc || oblozhka.src;
+      r3d.src = krug.href;
+      ramka3d.replaceChild(r3d, krug);
+      var pauza = knopka3d('kn3d kn-p'), zvuk = knopka3d('kn3d kn-z');
+      var obnovit = function () {
+        znachok(pauza, r3d.paused ? 'i-play' : 'i-pause', '', r3d.paused ? 'Запустить ролик' : 'Остановить ролик');
+        znachok(zvuk, r3d.muted ? 'i-tiho' : 'i-zvuk', r3d.muted ? 'Включить звук' : 'Выключить звук', r3d.muted ? 'Включить звук' : 'Выключить звук');
+      };
+      var pereklyuchit = function () { samPauza = !r3d.paused; if (r3d.paused) igrat(); else r3d.pause(); };
+      pauza.addEventListener('click', pereklyuchit);
+      r3d.addEventListener('click', pereklyuchit);
+      zvuk.addEventListener('click', function () {
+        r3d.muted = !r3d.muted;
+        if (r3d.muted) return;
+        // включили звук здесь: остальные ролики молчат
+        var drugie = document.querySelectorAll('.reels video');
+        for (var d = 0; d < drugie.length; d++) drugie[d].pause();
+        samPauza = false;
+        igrat();
+      });
+      ['play', 'pause', 'volumechange'].forEach(function (t) { r3d.addEventListener(t, obnovit); });
+      obnovit();
+      igrat();
+    };
+    krug.addEventListener('click', function (e) { e.preventDefault(); zapustit3d(); });
+    if (!vse && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (z) {
+        var vidno3d = z[z.length - 1].isIntersecting;
+        if (r3d) {
+          if (!vidno3d) r3d.pause();
+          else if (!samPauza && !tiho) igrat();
+        } else if (vidno3d && !tiho && !svyaz.saveData) zapustit3d();
+      }, { threshold: 0.4 }).observe(ramka3d);
+    }
+  }
+
   // «Сайты» на главной: нажали своё дело, лента подъезжает к нужной работе; листают ленту, отмечается своё дело
   var lenta = document.getElementById('lenta');
   if (lenta) {
     var plitki = document.querySelectorAll('.nishi a');
     var karty = lenta.querySelectorAll('.rab[id]');
-    var vbok = function () { return lenta.scrollWidth > lenta.clientWidth + 1; };
+    var lenty = document.querySelectorAll('.lenta');
+    var vbok = function (l) { return l.scrollWidth > l.clientWidth + 1; };
     var otmetit = function (nisha) {
       for (var n = 0; n < plitki.length; n++) {
         if (plitki[n].getAttribute('data-nisha') === nisha) plitki[n].setAttribute('aria-current', 'true');
         else plitki[n].removeAttribute('aria-current');
       }
     };
-    var zagruzit = function () {
-      var im = lenta.querySelectorAll('img[loading="lazy"]');
+    var zagruzit = function (l) {
+      var im = l.querySelectorAll('img[loading="lazy"]');
       for (var n = 0; n < im.length; n++) im[n].loading = 'eager';
     };
     var kRabote = function (id, plavno) {
       var karta = document.getElementById(id);
-      if (!karta || !lenta.contains(karta)) return false;
-      zagruzit();
-      if (vbok()) {
-        var otstup = parseFloat(getComputedStyle(lenta).paddingLeft) || 0;
-        lenta.scrollLeft += karta.getBoundingClientRect().left - lenta.getBoundingClientRect().left - otstup;
+      var l = karta && karta.closest('.lenta');
+      if (!l) return false;
+      zagruzit(l);
+      if (vbok(l)) {
+        var otstup = parseFloat(getComputedStyle(l).paddingLeft) || 0;
+        l.scrollLeft += karta.getBoundingClientRect().left - l.getBoundingClientRect().left - otstup;
       }
-      (vbok() ? lenta : karta).scrollIntoView({ block: 'start', behavior: plavno && !tiho ? 'smooth' : 'auto' });
+      (vbok(l) ? l : karta).scrollIntoView({ block: 'start', behavior: plavno && !tiho ? 'smooth' : 'auto' });
       otmetit(karta.getAttribute('data-nisha'));
       return true;
     };
@@ -165,16 +231,18 @@
         kRabote(id, true);
       });
     }
-    lenta.addEventListener('click', function (e) {
-      var ssylka = e.target.closest && e.target.closest('a');
-      var karta = ssylka && ssylka.closest('.rab[id]');
-      if (karta) zapomnit(karta.id);
-    });
+    for (var le = 0; le < lenty.length; le++) {
+      lenty[le].addEventListener('click', function (e) {
+        var ssylka = e.target.closest && e.target.closest('a');
+        var karta = ssylka && ssylka.closest('.rab[id]');
+        if (karta) zapomnit(karta.id);
+      });
+    }
     var zhdu = 0;
     lenta.addEventListener('scroll', function () {
       clearTimeout(zhdu);
       zhdu = setTimeout(function () {
-        if (!vbok()) return;
+        if (!vbok(lenta)) return;
         var kraj = lenta.getBoundingClientRect().left, blizhe = null, min = 1e9;
         for (var n = 0; n < karty.length; n++) {
           var d = Math.abs(karty[n].getBoundingClientRect().left - kraj - 16);
@@ -186,9 +254,12 @@
     // кадры ленты догружаем, когда раздел близко: иначе при касании плитки видна пустая рамка
     if ('IntersectionObserver' in window) {
       var ioLenta = new IntersectionObserver(function (z) {
-        if (z[0].isIntersecting) { zagruzit(); ioLenta.disconnect(); }
+        for (var n = 0; n < z.length; n++) {
+          if (z[n].isIntersecting) { zagruzit(z[n].target.closest('.sec').querySelector('.lenta')); ioLenta.unobserve(z[n].target); }
+        }
       }, { rootMargin: '600px 0px' });
       ioLenta.observe(document.querySelector('.nishi'));
+      for (var lk = 0; lk < lenty.length; lk++) { if (lenty[lk] !== lenta) ioLenta.observe(lenty[lk]); }
     }
     if (/^#r-/.test(location.hash)) window.addEventListener('load', function () { kRabote(location.hash.slice(1), false); });
   }
